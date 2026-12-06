@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 /*
- * Merkh Irrigation, "Field Line" identity.
+ * Merkh Irrigation, "Neighborly" style direction.
  * Palette and fonts are injected from src/config/site.ts as --mk-* variables
  * (see BaseLayout). Look and feel follows the brand guidelines PDF: Warm White
  * pages, Field Navy headings and hero, Forest Green labels, Soft Green action
- * on navy, square-cornered buttons, thin rules, Georgia headings.
+ * on navy, Georgia headings. Neighborly adds pill buttons, rounded
+ * cards with soft shadows, tinted icon badges and rounded photos.
  */
 @theme inline {
   --color-navy: var(--mk-navy);
@@ -59,12 +60,12 @@
 
 /* Small uppercase label, as used throughout the guidelines. */
 @utility label {
-  @apply text-xs font-bold tracking-[0.14em] text-green uppercase;
+  @apply inline-flex items-center rounded-full bg-soft-tint px-4 py-1.5 text-sm font-semibold text-green;
 }
 
-/* Buttons: square corners, system sans, like "Request Service" in the guidelines. */
+/* Buttons: rounded pills (Neighborly direction), system sans. */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-base font-bold no-underline transition-colors;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold no-underline transition-colors;
 }
 @utility btn-soft {
   @apply btn bg-soft text-navy hover:bg-[#bcd8b0] hover:no-underline;
@@ -76,10 +77,30 @@
   @apply btn bg-navy text-white hover:bg-[#0e3560] hover:no-underline;
 }
 @utility btn-line-light {
-  @apply btn border border-white/70 text-white hover:border-white hover:bg-white/10 hover:no-underline;
+  @apply btn border-2 border-white/80 text-white hover:border-white hover:bg-white/10 hover:no-underline;
 }
 @utility btn-line-dark {
-  @apply btn border border-navy text-navy hover:bg-navy hover:text-white hover:no-underline;
+  @apply btn border-2 border-navy bg-white text-navy hover:bg-navy hover:text-white hover:no-underline;
+}
+@utility btn-tint {
+  @apply btn bg-soft-tint text-green hover:bg-[#d6e5cc] hover:no-underline;
+}
+
+/* Soft white card with rounded corners and a gentle shadow. */
+@utility card {
+  @apply rounded-[22px] bg-white shadow-[0_2px_0_rgba(9,40,74,0.05),0_10px_30px_rgba(9,40,74,0.08)];
+}
+/* Small rounded tag, e.g. "Common problems" or a city name. */
+@utility pill {
+  @apply inline-flex items-center gap-2 rounded-full bg-soft-tint px-4 py-2 text-sm font-semibold text-green;
+}
+/* Round tinted badge that holds an icon. */
+@utility icon-dot {
+  @apply inline-flex h-13 w-13 flex-none items-center justify-center rounded-full bg-soft-tint text-green;
+}
+/* Rounded photo corners. */
+@utility photo-round {
+  @apply rounded-[22px];
 }
 
 /* Form fields */
@@ -87,7 +108,7 @@
   @apply mb-1.5 block text-sm font-bold text-navy;
 }
 @utility field {
-  @apply block w-full border border-[#9aa39a] bg-white px-3.5 py-3 text-base text-body focus:border-green focus:outline-none focus:ring-2 focus:ring-green/25;
+  @apply block w-full rounded-xl border border-[#9aa39a] bg-white px-4 py-3 text-base text-body focus:border-green focus:outline-none focus:ring-2 focus:ring-green/25;
 }
 
 /* Honeypot: off-screen, still in the form. */

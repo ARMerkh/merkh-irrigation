@@ -1,27 +1,26 @@
 ---
-// Navy call-to-action panel, modeled on the guidelines' sample hero.
+// Rounded navy call-to-action panel.
 import Icon from "./Icon.astro";
 import { business, cta, telHref } from "../config/site";
 interface Props {
-  label?: string;
   title?: string;
   text?: string;
 }
 const {
-  label = "Next step",
-  title = "Tell us what's going on",
+  title = "Ready for a system that just works?",
   text = "Call, or send a service request with a few details. We'll explain the problem and the price before any work starts.",
 } = Astro.props;
 ---
-<section class="section">
+<section class="pt-6 pb-16 sm:pb-24">
   <div class="wrap">
-    <div class="on-navy bg-navy px-6 py-12 text-white sm:px-12 sm:py-14">
-      <p class="label text-soft">{label}</p>
-      <h2 class="mt-3 max-w-3xl text-[2rem] text-white sm:text-[2.6rem]">{title}</h2>
-      <p class="mt-4 max-w-2xl text-lg text-white/90">{text}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+    <div class="on-navy flex flex-col gap-8 rounded-[28px] bg-navy px-6 py-12 text-white sm:px-14 sm:py-14 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <h2 class="max-w-2xl text-[2rem] text-white sm:text-[2.5rem]">{title}</h2>
+        <p class="mt-3 max-w-2xl text-lg text-white/90">{text}</p>
+      </div>
+      <div class="flex flex-none flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
         <a href={cta.primaryHref} class="btn-soft">{cta.primary}</a>
-        <a href={telHref} class="btn-line-light"><Icon name="phone" class="h-4 w-4" /> Call {business.phone}</a>
+        <a href={telHref} class="btn-line-light"><Icon name="phone" class="h-4 w-4" /> {business.phone}</a>
       </div>
     </div>
   </div>

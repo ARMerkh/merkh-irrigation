@@ -80,8 +80,8 @@ import { services, request, integrations, business, telHref, cityNames } from ".
     if (!status) return;
     status.textContent = text;
     status.className = ok
-      ? "border-l-4 border-green bg-soft-tint p-4 text-navy"
-      : "border-l-4 border-red-700 bg-red-50 p-4 text-red-900";
+      ? "rounded-2xl bg-soft-tint p-4 text-navy"
+      : "rounded-2xl border border-red-200 bg-red-50 p-4 text-red-900";
     status.focus();
   };
 

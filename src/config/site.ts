@@ -135,8 +135,15 @@ export const serviceArea = {
 // Repair and servicing lead, per the guidelines. Each service gets a page at
 // /services/<slug>/. `signs` are the problems customers notice themselves.
 
+/** Icon names available in src/components/Icon.astro. */
+export type IconKey =
+  | "phone" | "check" | "arrow" | "menu" | "close"
+  | "drop" | "wrench" | "calendar" | "gauge" | "shield" | "sprout" | "pin" | "star" | "clock";
+
 export type Service = {
   slug: string;
+  /** Icon shown in the round badge on service cards. */
+  icon: IconKey;
   name: string;
   summary: string;
   metaDescription: string;
@@ -152,6 +159,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "sprinkler-repair",
+    icon: "wrench",
     name: "Sprinkler Repair",
     summary: "Broken heads, leaks, zones that won't turn on or won't shut off.",
     metaDescription:
@@ -180,6 +188,7 @@ export const services: Service[] = [
   },
   {
     slug: "seasonal-servicing",
+    icon: "calendar",
     name: "Seasonal Servicing",
     summary: "Spring start-up, summer tune-ups, and freeze prep before a cold snap.",
     metaDescription:
@@ -208,6 +217,7 @@ export const services: Service[] = [
   },
   {
     slug: "smart-controllers",
+    icon: "clock",
     name: "Controller Upgrades",
     summary: "Weather-based controllers you can run from your phone.",
     metaDescription:
@@ -235,6 +245,7 @@ export const services: Service[] = [
   },
   {
     slug: "drip-irrigation",
+    icon: "drop",
     name: "Drip Irrigation",
     summary: "Low-flow watering for beds, shrubs, and trees.",
     metaDescription:
@@ -261,6 +272,7 @@ export const services: Service[] = [
   },
   {
     slug: "backflow-testing",
+    icon: "shield",
     name: "Backflow Testing",
     summary: "Testing and repair, with results sent to your water provider.",
     metaDescription:
@@ -286,6 +298,7 @@ export const services: Service[] = [
   },
   {
     slug: "new-zones-and-installs",
+    icon: "sprout",
     name: "New Zones and Installs",
     summary: "Extending a system for new beds, or a new system done right.",
     metaDescription:
@@ -404,15 +417,21 @@ export const home = {
   /** Guidelines' sample homepage hero. */
   headline: "Irrigation repair and servicing",
   subhead: "Sprinkler and irrigation system service for homeowners and commercial properties.",
+  /** Hero photo (src/assets/photos/) and the small note card that sits on it. */
+  heroImage: "hero.jpg",
+  heroImageAlt: "Merkh Irrigation technician adjusting a sprinkler head",
+  heroNote: { title: "Repairs, usually same week", text: "TODO: confirm the turnaround you can keep" },
+  /** Short reassurance tags shown above the headline. */
+  badges: ["TCEQ licensed", "Insured", "Price before work"],
   problemsHeading: "What we fix",
   problemsIntro: "If you've noticed one of these, it's worth a call.",
   problems: [
-    { title: "Broken heads", text: "Snapped, tilted, buried, or spraying the street." },
-    { title: "Leaks", text: "Soggy spots, puddles, or a water bill that jumped." },
-    { title: "Dead zones", text: "A zone that won't come on, or won't shut off." },
-    { title: "Dry patches", text: "Brown spots while the rest of the yard is green." },
-    { title: "Controller trouble", text: "Lost programs, wrong days, or no idea which zone is which." },
-    { title: "Freeze damage", text: "A cracked backflow preventer or split pipe after a cold snap." },
+    { icon: "wrench" as IconKey, title: "Broken heads", text: "Snapped, tilted, buried, or spraying the street." },
+    { icon: "drop" as IconKey, title: "Leaks", text: "Soggy spots, puddles, or a water bill that jumped." },
+    { icon: "gauge" as IconKey, title: "Dead zones", text: "A zone that won't come on, or won't shut off." },
+    { icon: "sprout" as IconKey, title: "Dry patches", text: "Brown spots while the rest of the yard is green." },
+    { icon: "clock" as IconKey, title: "Controller trouble", text: "Lost programs, wrong days, or no idea which zone is which." },
+    { icon: "shield" as IconKey, title: "Freeze damage", text: "A cracked backflow preventer or split pipe after a cold snap." },
   ],
   steps: [
     { title: "Tell us what's going on", text: "Call, or send a service request with a few details." },
@@ -420,6 +439,19 @@ export const home = {
     { title: "You approve the price", text: "Nothing gets fixed until you've agreed to the cost." },
   ],
 };
+
+/**
+ * Customer reviews for the home page. Paste real Google reviews here (with the
+ * customer's permission). Leave the array empty to hide the section.
+ */
+export const reviews: { quote: string; name: string; city: string }[] = [
+  { quote: "TODO: paste a real customer review.", name: "[Customer name]", city: "Katy" },
+  { quote: "TODO: paste a real customer review.", name: "[Customer name]", city: "Cypress" },
+  { quote: "TODO: paste a real customer review.", name: "[Customer name]", city: "Fulshear" },
+];
+
+/** Service area section image (a simple map works well). */
+export const serviceAreaImage = { name: "service-area-map.jpg", alt: "Map of the Merkh Irrigation service area west of Houston" };
 
 export const about = {
   headline: "About Merkh Irrigation",
