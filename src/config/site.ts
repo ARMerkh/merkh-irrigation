@@ -48,12 +48,6 @@ export const business = {
     number: "LI[0000000]",
     verifyUrl: "https://www.tceq.texas.gov/licensing",
   },
-  /**
-   * Backflow testing needs a separate TCEQ Backflow Prevention Assembly
-   * Tester license. Leave `number` empty to hide it.
-   * TODO: confirm who holds the BPAT license before offering backflow testing.
-   */
-  backflowLicense: { label: "TCEQ Backflow Prevention Assembly Tester", number: "" },
   /** TODO: confirm liability coverage before showing "Licensed and insured". */
   insured: true,
   /** TODO: confirm the year the business started (used in schema only). */
@@ -268,32 +262,6 @@ export const services: Service[] = [
     fit: "Homes and commercial",
   },
   {
-    slug: "backflow-testing",
-    icon: "shield",
-    name: "Backflow Testing",
-    summary: "Testing and repair, with results sent to your water provider.",
-    metaDescription:
-      "Backflow prevention assembly testing and repair in Katy, TX. Results filed with your water provider.",
-    signs: [
-      "Your water provider sent a testing notice",
-      "The backflow device is leaking or dripping",
-      "It cracked in a freeze",
-      "You're selling or buying a property",
-    ],
-    body: [
-      "The backflow preventer keeps irrigation water from being pulled back into the drinking water supply. Many water providers around Katy require it to be tested when it's installed and on a regular schedule after that.",
-      "We test the assembly, repair or replace it if it fails, and send the results to your water provider. TODO: confirm testing schedules for local providers and who files the report.",
-    ],
-    includes: [
-      "Backflow assembly test",
-      "Repair or replacement if it fails",
-      "Report sent to your water provider",
-    ],
-    image: "backflow-testing.jpg",
-    imageAlt: "Test gauges connected to a backflow prevention assembly",
-    fit: "Homes and commercial",
-  },
-  {
     slug: "new-zones-and-installs",
     icon: "sprout",
     name: "New Zones and Installs",
@@ -386,7 +354,6 @@ export const audiences: Audience[] = [
       "Water running onto sidewalks and parking lots",
       "Broken heads from mowers and traffic",
       "Controllers nobody on site knows how to run",
-      "Backflow testing notices from the water provider",
       "Water bills that don't match the season",
     ],
     approach: [
@@ -394,7 +361,7 @@ export const audiences: Audience[] = [
       { title: "Written notes after each visit", text: "What we checked, what we fixed, and what needs approval." }, // TODO: confirm reporting format.
       { title: "One point of contact", text: "Call or email the same person who knows your site." },
     ],
-    serviceSlugs: ["sprinkler-repair", "seasonal-servicing", "backflow-testing", "smart-controllers"],
+    serviceSlugs: ["sprinkler-repair", "seasonal-servicing", "smart-controllers", "drip-irrigation"],
     image: "commercial-irrigation.jpg",
     imageAlt: "Irrigated landscaping at the entrance of a commercial property",
   },

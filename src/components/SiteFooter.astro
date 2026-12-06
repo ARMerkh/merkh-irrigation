@@ -17,9 +17,6 @@ const year = new Date().getFullYear();
       <p class="mt-5 max-w-xs">{business.summary}</p>
       <p class="mt-5 text-sm">
         {business.license.label}<br />License #{business.license.number}
-        {business.backflowLicense.number && (
-          <><br />{business.backflowLicense.label} #{business.backflowLicense.number}</>
-        )}
         {business.insured && <><br />Licensed and insured</>}
       </p>
     </div>
