@@ -52,12 +52,6 @@ export const business = {
   insured: true,
   /** TODO: confirm the year the business started (used in schema only). */
   foundingYear: 2026,
-  hours: [
-    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "18:00" },
-    { days: ["Saturday"], opens: "08:00", closes: "13:00" },
-  ],
-  /** Short hours line for the footer. Keep in sync with `hours`. TODO: confirm hours. */
-  hoursText: "Mon–Fri 7 am–6 pm, Sat 8 am–1 pm",
   /** Google Business Profile. Leave a value empty to hide its link. */
   google: { reviewsUrl: "", profileUrl: "" },
   socialLinks: [] as { label: string; url: string }[],
