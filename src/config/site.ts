@@ -117,16 +117,13 @@ export const brand = {
 // ---------------------------------------------------------------------------
 
 export const serviceArea = {
-  regionName: "west Houston",
+  regionName: "Katy",
   stateCode: "TX",
   cities: [
     { name: "Katy", areas: "Cinco Ranch, Cross Creek Ranch, Elyson, Firethorne, Grand Lakes, Old Katy" },
-    { name: "Cypress", areas: "Bridgeland, Towne Lake, Fairfield, Coles Crossing, the 290 corridor" },
-    { name: "Fulshear", areas: "Fulbrook, Weston Lakes, Jordan Ranch, Cross Creek West" },
-    { name: "Richmond", areas: "Aliana, Harvest Green, Long Meadow Farms, Pecan Grove" },
   ],
   outsideNote:
-    "Close to one of these but not in it? Call and ask. If it's too far for us, we'll say so.",
+    "Just outside Katy? Call and ask. If it's too far for us, we'll say so.",
 };
 
 // ---------------------------------------------------------------------------
@@ -163,7 +160,7 @@ export const services: Service[] = [
     name: "Sprinkler Repair",
     summary: "Broken heads, leaks, zones that won't turn on or won't shut off.",
     metaDescription:
-      "Sprinkler and irrigation repair in Katy, Cypress, Fulshear and Richmond, TX. Broken heads, leaks, valves, wiring and dead zones. Licensed irrigator.",
+      "Sprinkler and irrigation repair in Katy, TX. Broken heads, leaks, valves, wiring and dead zones. Licensed irrigator.",
     signs: [
       "A head is broken, tilted, or spraying the street",
       "One zone won't come on, or won't shut off",
@@ -192,7 +189,7 @@ export const services: Service[] = [
     name: "Seasonal Servicing",
     summary: "Spring start-up, summer tune-ups, and freeze prep before a cold snap.",
     metaDescription:
-      "Seasonal irrigation servicing in Katy, Cypress, Fulshear and Richmond, TX: spring start-up, summer checkups, winterization and freeze protection.",
+      "Seasonal irrigation servicing in Katy, TX: spring start-up, summer checkups, winterization and freeze protection.",
     signs: [
       "Brown patches showing up in summer",
       "Heads spraying the driveway or the house",
@@ -221,7 +218,7 @@ export const services: Service[] = [
     name: "Controller Upgrades",
     summary: "Weather-based controllers you can run from your phone.",
     metaDescription:
-      "Smart irrigation controller upgrades in Katy, Cypress, Fulshear and Richmond, TX. Weather-based schedules, phone control, watering-day rules set up for you.",
+      "Smart irrigation controller upgrades in Katy, TX. Weather-based schedules, phone control, watering-day rules set up for you.",
     signs: [
       "The controller lost its program after a power outage",
       "Sprinklers run in the rain",
@@ -249,7 +246,7 @@ export const services: Service[] = [
     name: "Drip Irrigation",
     summary: "Low-flow watering for beds, shrubs, and trees.",
     metaDescription:
-      "Drip irrigation repair and installation in Katy, Cypress, Fulshear and Richmond, TX. Spray-to-drip conversions for beds, shrubs and trees.",
+      "Drip irrigation repair and installation in Katy, TX. Spray-to-drip conversions for beds, shrubs and trees.",
     signs: [
       "Shrubs dying while the lawn looks fine",
       "Spray heads soaking the siding or foundation",
@@ -276,7 +273,7 @@ export const services: Service[] = [
     name: "Backflow Testing",
     summary: "Testing and repair, with results sent to your water provider.",
     metaDescription:
-      "Backflow prevention assembly testing and repair in Katy, Cypress, Fulshear and Richmond, TX. Results filed with your water provider.",
+      "Backflow prevention assembly testing and repair in Katy, TX. Results filed with your water provider.",
     signs: [
       "Your water provider sent a testing notice",
       "The backflow device is leaking or dripping",
@@ -284,7 +281,7 @@ export const services: Service[] = [
       "You're selling or buying a property",
     ],
     body: [
-      "The backflow preventer keeps irrigation water from being pulled back into the drinking water supply. Many water providers around Houston require it to be tested when it's installed and on a regular schedule after that.",
+      "The backflow preventer keeps irrigation water from being pulled back into the drinking water supply. Many water providers around Katy require it to be tested when it's installed and on a regular schedule after that.",
       "We test the assembly, repair or replace it if it fails, and send the results to your water provider. TODO: confirm testing schedules for local providers and who files the report.",
     ],
     includes: [
@@ -302,7 +299,7 @@ export const services: Service[] = [
     name: "New Zones and Installs",
     summary: "Extending a system for new beds, or a new system done right.",
     metaDescription:
-      "Irrigation installation and new zones in Katy, Cypress, Fulshear and Richmond, TX. Designed for Gulf Coast clay soil by a licensed irrigator.",
+      "Irrigation installation and new zones in Katy, TX. Designed for Gulf Coast clay soil by a licensed irrigator.",
     signs: [
       "New landscaping that the current system doesn't reach",
       "A pool, patio, or addition cut through existing zones",
@@ -352,7 +349,7 @@ export const audiences: Audience[] = [
     name: "Home Irrigation",
     summary: "Repairs, tune-ups, and controller help for houses and small properties.",
     metaDescription:
-      "Home sprinkler repair and servicing in Katy, Cypress, Fulshear and Richmond, TX. Broken heads, leaks, controllers and seasonal checkups.",
+      "Home sprinkler repair and servicing in Katy, TX. Broken heads, leaks, controllers and seasonal checkups.",
     intro: [
       "Most homeowners call us because something obvious is wrong: a geyser where a head used to be, a zone that's gone quiet, or a corner of the yard turning brown while the rest stays green.",
       "We find the cause, explain it in plain terms, and give you a price before we fix it.",
@@ -379,7 +376,7 @@ export const audiences: Audience[] = [
     name: "Commercial Irrigation",
     summary: "Repair and scheduled servicing for HOAs, offices, retail, and churches.",
     metaDescription:
-      "Commercial irrigation repair and maintenance in Katy, Cypress, Fulshear and Richmond, TX for HOAs, office parks, retail centers and churches.",
+      "Commercial irrigation repair and maintenance in Katy, TX for HOAs, office parks, retail centers and churches.",
     intro: [
       "On a commercial property, an irrigation problem usually shows up as a complaint: dead turf at the entrance, water running across a parking lot, or a utility bill nobody expected.",
       "We handle repairs and scheduled servicing for property managers, HOAs, and business owners, and we keep you informed with clear notes on what we found and what we did. TODO: confirm the size of commercial job the business can take on.",
@@ -446,19 +443,19 @@ export const home = {
  */
 export const reviews: { quote: string; name: string; city: string }[] = [
   { quote: "TODO: paste a real customer review.", name: "[Customer name]", city: "Katy" },
-  { quote: "TODO: paste a real customer review.", name: "[Customer name]", city: "Cypress" },
-  { quote: "TODO: paste a real customer review.", name: "[Customer name]", city: "Fulshear" },
+  { quote: "TODO: paste a real customer review.", name: "[Customer name]", city: "Katy" },
+  { quote: "TODO: paste a real customer review.", name: "[Customer name]", city: "Katy" },
 ];
 
 /** Service area section image (a simple map works well). */
-export const serviceAreaImage = { name: "service-area-map.jpg", alt: "Map of the Merkh Irrigation service area west of Houston" };
+export const serviceAreaImage = { name: "service-area-map.jpg", alt: "Map of the Merkh Irrigation service area in Katy, TX" };
 
 export const about = {
   headline: "About Merkh Irrigation",
   intro: "A local irrigation company focused on repair and servicing.",
   story: [
     "TODO: replace with the owner's real story. Where he learned the trade, how many years he's worked on irrigation systems, and why he started Merkh Irrigation.",
-    "We work on homes and commercial properties across Katy, Cypress, Fulshear, and Richmond. The way we work is simple: show up when we say we will, explain the problem in everyday terms, agree on the price first, and do repairs that hold up.",
+    "We work on homes and commercial properties across Katy. The way we work is simple: show up when we say we will, explain the problem in everyday terms, agree on the price first, and do repairs that hold up.",
     "We're licensed by the Texas Commission on Environmental Quality (TCEQ), so the work meets state irrigation rules, including backflow protection and rain/freeze sensors on new systems.",
   ],
   image: "owner.jpg",
@@ -483,7 +480,7 @@ export const seo = {
   titleSuffix: "Merkh Irrigation",
   defaultTitle: "Merkh Irrigation | Irrigation Repair & Servicing in Katy, TX",
   defaultDescription:
-    "Irrigation repair and servicing for homes and commercial properties in Katy, Cypress, Fulshear, and Richmond, TX. TCEQ licensed irrigator.",
+    "Irrigation repair and servicing for homes and commercial properties in Katy, TX. TCEQ licensed irrigator.",
   schemaType: "HomeAndConstructionBusiness",
   /** 1200x630 share image in public/ (from the brand package). */
   ogImage: "/og-image.png",

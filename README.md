@@ -1,6 +1,6 @@
 # Merkh Irrigation website (local trades template)
 
-A fast static website for a local service business, built to turn Google Maps visitors into phone calls and service requests. This copy is set up for **Merkh Irrigation**, serving Katy, Cypress, Fulshear, and Richmond, TX, and doubles as a reusable template for other local trades.
+A fast static website for a local service business, built to turn Google Maps visitors into phone calls and service requests. This copy is set up for **Merkh Irrigation**, serving Katy, TX, and doubles as a reusable template for other local trades.
 
 The design uses the Merkh brand colors and type (Warm White pages, Field Navy headings, Forest Green and Soft Green accents, Georgia headings with system sans-serif body text) in the "Neighborly" style: pill buttons, rounded cards with soft shadows, tinted icon badges and rounded photos. The brand package (guidelines PDF, logo SVG/PNG files, icons, share image) is kept exactly as delivered in [`brand/`](brand/), and the site serves copies of those files from `public/`.
 

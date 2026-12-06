@@ -14,12 +14,12 @@ import { breadcrumbSchema } from "../lib/schema";
   <PageIntro
     label="Service area"
     title="Where we work"
-    intro={`Homes and commercial properties in ${serviceArea.regionName}. Keeping the area tight means shorter waits and quicker return visits.`}
+    intro={`Homes and commercial properties in and around ${serviceArea.regionName}. Keeping the area tight means shorter waits and quicker return visits.`}
   />
 
   <section class="section">
     <div class="wrap">
-      <ul class="grid gap-5 md:grid-cols-2">
+      <ul class:list={["grid gap-5", serviceArea.cities.length > 1 ? "md:grid-cols-2" : "max-w-3xl"]}>
         {serviceArea.cities.map((c) => (
           <li class="card p-6 sm:p-8">
             <h2 class="text-[1.8rem]">Irrigation repair in {c.name}, {serviceArea.stateCode}</h2>
