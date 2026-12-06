@@ -39,7 +39,7 @@ export const business = {
   /** E.164 format for tel: links and schema. Must match `phone`. */
   phoneE164: "+12815550100",
   /** Public email. Also the default inbox for service requests. */
-  email: "info@example.com",
+  email: "info@merkhirrigation.com",
   /** Production URL, no trailing slash. Used for canonical URLs and the sitemap. */
   url: "https://example.com",
   license: {

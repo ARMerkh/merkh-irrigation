@@ -25,7 +25,7 @@
     // LEAD_FROM_EMAIL: sender address; must be on a domain verified with your
     // email provider (e.g. quotes@yourdomain.com).
     "LEAD_TO_EMAIL": "",
-    "LEAD_FROM_EMAIL": ""
+    "LEAD_FROM_EMAIL": "quotes@merkhirrigation.com"
   },
   "observability": { "enabled": true },
   // Settings for branch/PR previews built by Workers Builds (`wrangler preview`).
@@ -34,7 +34,7 @@
     "send_email": [{ "name": "EMAIL" }],
     "vars": {
       "LEAD_TO_EMAIL": "",
-      "LEAD_FROM_EMAIL": ""
+      "LEAD_FROM_EMAIL": "quotes@merkhirrigation.com"
     }
   }
   // Secrets (never commit these; set with `npx wrangler secret put <NAME>`):
