@@ -27,7 +27,16 @@
     "LEAD_TO_EMAIL": "",
     "LEAD_FROM_EMAIL": ""
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Settings for branch/PR previews built by Workers Builds (`wrangler preview`).
+  // Previews don't inherit vars or bindings, so repeat them here.
+  "previews": {
+    "send_email": [{ "name": "EMAIL" }],
+    "vars": {
+      "LEAD_TO_EMAIL": "",
+      "LEAD_FROM_EMAIL": ""
+    }
+  }
   // Secrets (never commit these; set with `npx wrangler secret put <NAME>`):
   //   TURNSTILE_SECRET_KEY  required
   //   RESEND_API_KEY        only if using Resend instead of Cloudflare Email
