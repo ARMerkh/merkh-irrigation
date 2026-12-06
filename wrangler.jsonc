@@ -4,11 +4,6 @@
   "name": "merkh-irrigation",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-12-01",
-  // Kept private until launch: no public workers.dev or preview URLs.
-  // Turn workers_dev back on only after Cloudflare Access protects the
-  // Worker, or when the custom domain goes live.
-  "workers_dev": false,
-  "preview_urls": false,
   "upload_source_maps": true,
   "assets": {
     // Astro's static build output.

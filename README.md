@@ -93,7 +93,7 @@ The site deploys automatically on every push to `main` through the [Deploy to Cl
 
 Don't also connect the repo through Cloudflare's Workers Builds, or every push deploys twice.
 
-**Private until launch:** `wrangler.jsonc` sets `"workers_dev": false` and `"preview_urls": false`, so the Worker has no public URL. Turn `workers_dev` back on only once Cloudflare Access protects the Worker, or when the custom domain goes live.
+**Private until launch:** Cloudflare Access (Zero Trust) puts a login page in front of the `workers.dev` URL, its preview URLs and the custom domain. If you rename the Worker, add the new hostnames to the Access application, or the site goes public.
 
 How routing works: `wrangler.jsonc` points `assets.directory` at `./dist` and sets `run_worker_first: ["/api/*"]`. Every other request is served straight from static assets, which are free and don't count toward Worker request limits. Unknown URLs get the custom `404.html`.
 
