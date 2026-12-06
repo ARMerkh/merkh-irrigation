@@ -17,8 +17,9 @@
   --color-paper: var(--brand-paper);
 }
 
-@theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+@theme inline {
+  --font-sans: var(--brand-font-body);
+  --font-heading: var(--brand-font-heading);
 }
 
 @layer base {
@@ -30,7 +31,7 @@
     @apply bg-paper text-ink font-sans antialiased;
   }
   h1, h2, h3 {
-    @apply font-bold tracking-tight text-ink;
+    @apply font-heading font-bold text-ink;
     text-wrap: balance;
   }
   a {

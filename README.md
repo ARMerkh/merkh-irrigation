@@ -1,6 +1,8 @@
-# Local trades website template (irrigation edition)
+# Merkh Irrigation website (local trades template)
 
-A fast static website for a local service business, built to turn Google Maps visitors into phone calls and quote requests. This copy is set up for an irrigation company serving Katy, Cypress, Fulshear, and Richmond, TX.
+A fast static website for a local service business, built to turn Google Maps visitors into phone calls and quote requests. This copy is set up for **Merkh Irrigation**, serving Katy, Cypress, Fulshear, and Richmond, TX, and doubles as a reusable template for other local trades.
+
+The Merkh brand package (guidelines PDF, logo SVG/PNG files, icons, share image) is kept as delivered in [`brand/`](brand/). The site uses copies of those files in `public/`.
 
 All business details live in **one file**, [`src/config/site.ts`](src/config/site.ts). A new client means editing that file and swapping the photos. No layout changes needed.
 
@@ -30,7 +32,8 @@ All business details live in **one file**, [`src/config/site.ts`](src/config/sit
 ```
 src/config/site.ts      ← ALL business info, copy, colors, SEO defaults
 src/assets/photos/      ← Photos, referenced by file name from site.ts
-public/                 ← favicon.svg, og-image.jpg (social share image)
+brand/                  ← Original brand package as delivered (guidelines PDF, logos, icons)
+public/                 ← Copies the site serves: logo/*.svg, favicon.svg/.ico, apple-touch-icon.png, icon-512.png, og-image.png
 src/pages/              ← Home, services (+ one page per service), service area, about, quote, thanks, 404, robots.txt
 src/components/         ← Header, footer, sticky mobile call bar, quote form, cards
 src/layouts/            ← Base HTML: meta tags, Open Graph, JSON-LD, brand colors
@@ -175,11 +178,11 @@ With the test secret in `.dev.vars`, Turnstile accepts the dummy token and the s
    - `serviceArea`: cities and a one-line neighborhood note for each.
    - `services`: add, remove, or rewrite. Each one gets a card and its own page at `/services/<slug>/` automatically.
    - `home`, `about`, `quote`: headline, trust points, owner story, form intro.
-   - `brand.colors`: swap the palette. Keep white text on `primary`/`accent` and dark text on `cta` at 4.5:1 contrast or better.
+   - `brand`: logo paths, palette, and fonts. Keep white text on `primary`/`accent` and dark text on `cta` at 4.5:1 contrast or better.
    - `seo`: title suffix (include the main city), default description.
    - `integrations`: Turnstile site key, optional Web Analytics token.
 3. **Swap photos** in `src/assets/photos/`. Keep the same file names, or change the `image` fields in `site.ts`. Use real job photos, roughly 1600px wide for the hero and 1200px for services. Astro resizes them and serves AVIF/WebP automatically. Update the `imageAlt` text to describe the new photo.
-4. **Replace** `public/favicon.svg` (logo mark) and `public/og-image.jpg` (1200×630, shown when the link is shared).
+4. **Replace brand assets.** Put the client's package in `brand/`, then copy the light and dark logo SVGs into `public/logo/` (update `brand.logo` in `site.ts` if the names or proportions differ), and replace `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (180×180), `icon-512.png`, and `og-image.png` (1200×630, shown when the link is shared). Set `brand.colors` and `brand.fonts` from the client's guidelines.
 5. **Change the Worker name** in `wrangler.jsonc` (`"name"`).
 6. **Run `npm run launch-check`** and fix everything it lists.
 7. `npm run build`, then set up deployment and secrets as above.

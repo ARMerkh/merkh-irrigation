@@ -11,7 +11,9 @@
  *    1. Fill in every value marked [BRACKETS] or "TODO:" below.
  *    2. Swap the photos in src/assets/photos/ (keep the same file names, or
  *       update the `image` fields below).
- *    3. Replace public/favicon.svg and public/og-image.jpg (1200x630).
+ *    3. Replace the logo SVGs in public/logo/, the icons in public/
+ *       (favicon.svg, favicon.ico, apple-touch-icon.png, icon-512.png) and
+ *       public/og-image.png (1200x630). Keep the original package in brand/.
  *    4. Run `npm run launch-check` to list anything still left as a placeholder.
  *
  *  "TODO:" comments mark claims the owner must confirm before launch
@@ -31,9 +33,9 @@
 
 export const business = {
   /** Public business name, as it appears on the Google Business Profile. */
-  name: "[Company Name] Irrigation",
+  name: "Merkh Irrigation",
   /** Short name for tight spots (mobile header, email subjects). */
-  shortName: "[Company Name]",
+  shortName: "Merkh",
   owner: "[Owner Name]",
   /** Owner's first name, used in friendly copy ("Call Mike directly"). */
   ownerFirstName: "[Owner]",
@@ -292,9 +294,9 @@ export const services: Service[] = [
 // ---------------------------------------------------------------------------
 
 export const home = {
-  heroHeadline: "Sprinklers that work. Yards that stay green.",
+  heroHeadline: "Irrigation repair and servicing",
   heroSubhead:
-    "Installation, repair, and seasonal service from a licensed irrigator in Katy, Cypress, Fulshear, and Richmond.",
+    "Sprinkler and irrigation system service for homeowners and commercial properties in Katy, Cypress, Fulshear, and Richmond.",
   heroImage: "hero.jpg",
   heroImageAlt: "Healthy green lawn being watered by sprinklers in the early morning",
   /** Short trust points under the hero. */
@@ -324,12 +326,12 @@ export const about = {
   headline: "A local irrigation company that picks up the phone",
   /** Owner story. Write it in plain first person or third person. */
   story: [
-    "[Owner Name] started [Company Name] Irrigation after [TODO: X years] working on sprinkler systems around the west side of Houston. TODO: replace with the owner's real background: where he learned the trade, how long he's done it, and why he went out on his own.",
-    "The idea is simple: show up when we say we will, explain the problem in plain English, charge a fair price, and do work that holds up. Most of our business comes from neighbors telling neighbors, and we'd like to keep it that way.",
+    "[Owner Name] started Merkh Irrigation after [TODO: X years] working on sprinkler systems around the west side of Houston. TODO: replace with the owner's real background: where he learned the trade, how long he's done it, and why he went out on his own.",
+    "We work on homes and commercial properties alike. The idea is simple: show up when we say we will, explain the problem in plain English, charge a fair price, and do work that holds up. Most of our business comes from neighbors telling neighbors, and we'd like to keep it that way.",
     "We're licensed by the Texas Commission on Environmental Quality (TCEQ), which means every system we install or repair meets state irrigation rules, including backflow protection and rain/freeze sensors.",
   ],
   ownerImage: "owner.jpg",
-  ownerImageAlt: "[Owner Name], owner of [Company Name] Irrigation, standing in a customer's front yard",
+  ownerImageAlt: "[Owner Name], owner of Merkh Irrigation, standing in a customer's front yard",
 };
 
 export const quote = {
@@ -348,26 +350,45 @@ export const quote = {
 // https://webaim.org/resources/contrastchecker/).
 
 export const brand = {
+  /**
+   * Logo files in public/logo/. Use the supplied artwork as-is.
+   * `light` sits on light backgrounds (header); `dark` on navy (footer).
+   * Width and height are the SVG's intrinsic size, used to reserve space.
+   */
+  logo: {
+    light: "/logo/merkh-logo-primary.svg",
+    dark: "/logo/merkh-logo-reverse.svg",
+    width: 658,
+    height: 271,
+    /** Accessible name for the logo link in the header. */
+    homeLinkLabel: "Merkh Irrigation home",
+  },
+  /** Merkh brand palette: Field Navy, Forest Green, Warm White, Soft Green. */
   colors: {
     /** Main brand color: buttons, links, accents. White text sits on it. */
-    primary: "#1f6f43",
-    /** Darker shade for hover states and the footer. */
-    primaryDark: "#174f31",
+    primary: "#185832", // Forest Green
+    /** Darker shade for hover states. */
+    primaryDark: "#0f3d22",
     /** Light tint for section backgrounds. */
-    primaryLight: "#eaf4ee",
-    /** Secondary accent (water blue). White text sits on it. */
-    accent: "#1d5f8a",
-    accentLight: "#e8f1f8",
+    primaryLight: "#e9f1e5",
+    /** Secondary color for bands. White text sits on it. */
+    accent: "#09284A", // Field Navy
+    accentLight: "#e7ecf2",
     /** Call-to-action color for the click-to-call button. Dark text sits on it. */
-    cta: "#f2b33d",
-    ctaDark: "#d99a22",
-    /** Body text and dark surfaces. */
-    ink: "#1b2a24",
+    cta: "#A9CC9B", // Soft Green
+    ctaDark: "#93bb83",
+    /** Body text, footer, and dark surfaces. */
+    ink: "#09284A", // Field Navy
     /** Page background. */
-    paper: "#fbfaf6",
+    paper: "#F6F5EF", // Warm White
+  },
+  /** Brand type: Georgia headings, system sans-serif for everything else. */
+  fonts: {
+    heading: 'Georgia, "Times New Roman", serif',
+    body: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   },
   /** Used for the browser UI color on mobile. */
-  themeColor: "#1f6f43",
+  themeColor: "#09284A",
 };
 
 // ---------------------------------------------------------------------------
@@ -376,13 +397,13 @@ export const brand = {
 
 export const seo = {
   /** Appended to page titles: "Sprinkler Repair | <titleSuffix>". */
-  titleSuffix: "[Company Name] Irrigation · Katy, TX",
+  titleSuffix: "Merkh Irrigation · Katy, TX",
   defaultDescription:
-    "Sprinkler installation, repair, drip irrigation, and seasonal service in Katy, Cypress, Fulshear, and Richmond, TX. TCEQ licensed irrigator. Free quotes.",
+    "Irrigation repair and servicing for homes and commercial properties in Katy, Cypress, Fulshear, and Richmond, TX. TCEQ licensed irrigator. Free quotes.",
   /** schema.org type. HomeAndConstructionBusiness fits most trades. */
   schemaType: "HomeAndConstructionBusiness",
   /** Default social share image in public/ (1200x630). */
-  ogImage: "/og-image.jpg",
+  ogImage: "/og-image.png",
   locale: "en_US",
 };
 

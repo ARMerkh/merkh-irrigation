@@ -1,12 +1,19 @@
 ---
-import { business, serviceArea, services, telHref, cityList } from "../config/site";
+import { business, brand, serviceArea, services, telHref, cityList } from "../config/site";
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-primary-dark text-white">
+<footer class="bg-ink text-white">
   <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
     <div>
-      <p class="text-lg font-bold">{business.name}</p>
+      <img
+        src={brand.logo.dark}
+        alt={business.name}
+        width={brand.logo.width}
+        height={brand.logo.height}
+        loading="lazy"
+        class="h-auto w-[200px]"
+      />
       <p class="mt-2 text-white/85">Irrigation installation, repair, and service in {cityList}, {serviceArea.stateCode}.</p>
       <p class="mt-4 text-sm text-white/85">
         {business.license.label}<br />License #{business.license.number}

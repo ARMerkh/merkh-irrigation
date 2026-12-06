@@ -24,7 +24,7 @@ const fullTitle = title ? `${title} | ${seo.titleSuffix}` : seo.titleSuffix;
 const canonical = new URL(Astro.url.pathname, business.url).href;
 const ogImageUrl = new URL(ogImage, business.url).href;
 const c = brand.colors;
-const brandVars = `:root{--brand-primary:${c.primary};--brand-primary-dark:${c.primaryDark};--brand-primary-light:${c.primaryLight};--brand-accent:${c.accent};--brand-accent-light:${c.accentLight};--brand-cta:${c.cta};--brand-cta-dark:${c.ctaDark};--brand-ink:${c.ink};--brand-paper:${c.paper}}`;
+const brandVars = `:root{--brand-primary:${c.primary};--brand-primary-dark:${c.primaryDark};--brand-primary-light:${c.primaryLight};--brand-accent:${c.accent};--brand-accent-light:${c.accentLight};--brand-cta:${c.cta};--brand-cta-dark:${c.ctaDark};--brand-ink:${c.ink};--brand-paper:${c.paper};--brand-font-heading:${brand.fonts.heading};--brand-font-body:${brand.fonts.body}}`;
 const jsonLd = [businessSchema(), ...schema];
 ---
 
@@ -38,7 +38,9 @@ const jsonLd = [businessSchema(), ...schema];
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content={brand.themeColor} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />

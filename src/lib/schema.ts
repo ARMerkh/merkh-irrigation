@@ -26,7 +26,7 @@ export function businessSchema() {
     telephone: business.phoneE164,
     email: business.email,
     image: `${business.url}${seo.ogImage}`,
-    logo: `${business.url}/favicon.svg`,
+    logo: `${business.url}/icon-512.png`,
     description: seo.defaultDescription,
     foundingDate: String(business.foundingYear),
     founder: { "@type": "Person", name: business.owner },

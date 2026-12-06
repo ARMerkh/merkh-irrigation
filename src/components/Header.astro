@@ -1,6 +1,6 @@
 ---
 import PhoneIcon from "./PhoneIcon.astro";
-import { business, telHref } from "../config/site";
+import { business, brand, telHref } from "../config/site";
 
 const nav = [
   { href: "/services/", label: "Services" },
@@ -12,14 +12,19 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);
 ---
 
-<header class="sticky top-0 z-40 border-b border-black/10 bg-white/95 backdrop-blur">
-  <div class="container-page flex h-16 items-center justify-between gap-4">
-    <a href="/" class="flex items-center gap-2 text-lg font-bold text-ink no-underline hover:no-underline">
-      <img src="/favicon.svg" alt="" width="32" height="32" class="h-8 w-8" />
-      <span>{business.name}</span>
+<header class="relative z-40 border-b border-black/10 bg-white md:sticky md:top-0 md:bg-white/95 md:backdrop-blur">
+  <div class="container-page flex items-center justify-between gap-4 py-2">
+    <a href="/" aria-label={brand.logo.homeLinkLabel} class="block flex-none py-1">
+      <img
+        src={brand.logo.light}
+        alt=""
+        width={brand.logo.width}
+        height={brand.logo.height}
+        class="h-auto w-[180px] lg:w-[220px]"
+      />
     </a>
 
-    <nav aria-label="Main" class="hidden md:block">
+    <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex items-center gap-6">
         {
           nav.map((item) => (
@@ -37,13 +42,13 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       </ul>
     </nav>
 
-    <a href={telHref} class="btn-call hidden min-h-10 py-2 md:inline-flex">
+    <a href={telHref} class="btn-call hidden min-h-10 py-2 lg:inline-flex">
       <PhoneIcon />
       {business.phone}
     </a>
 
     <!-- Mobile menu: <details> needs no JavaScript. -->
-    <details class="group relative md:hidden">
+    <details class="group relative lg:hidden">
       <summary
         class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg border border-black/15 [&::-webkit-details-marker]:hidden"
         aria-label="Menu"
@@ -51,7 +56,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
         <svg class="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         <svg class="hidden h-6 w-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </summary>
-      <nav aria-label="Mobile" class="absolute right-0 top-14 w-64 rounded-xl border border-black/10 bg-white p-2 shadow-lg">
+      <nav aria-label="Mobile" class="absolute right-0 top-full mt-2 w-64 rounded-xl border border-black/10 bg-white p-2 shadow-lg">
         <ul>
           {
             nav.map((item) => (
