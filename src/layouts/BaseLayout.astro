@@ -1,0 +1,82 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileCallBar from "../components/MobileCallBar.astro";
+import { brand, business, seo, integrations } from "../config/site";
+import { businessSchema } from "../lib/schema";
+
+interface Props {
+  /** Page title without the site suffix. Omit on the home page. */
+  title?: string;
+  description?: string;
+  /** Absolute path or URL to a 1200x630 share image. */
+  ogImage?: string;
+  /** Extra JSON-LD objects for this page. */
+  schema?: object[];
+  noindex?: boolean;
+}
+
+const { title, description = seo.defaultDescription, ogImage = seo.ogImage, schema = [], noindex = false } =
+  Astro.props;
+
+const fullTitle = title ? `${title} | ${seo.titleSuffix}` : seo.titleSuffix;
+const canonical = new URL(Astro.url.pathname, business.url).href;
+const ogImageUrl = new URL(ogImage, business.url).href;
+const c = brand.colors;
+const brandVars = `:root{--brand-primary:${c.primary};--brand-primary-dark:${c.primaryDark};--brand-primary-light:${c.primaryLight};--brand-accent:${c.accent};--brand-accent-light:${c.accentLight};--brand-cta:${c.cta};--brand-cta-dark:${c.ctaDark};--brand-ink:${c.ink};--brand-paper:${c.paper}}`;
+const jsonLd = [businessSchema(), ...schema];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={brand.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={seo.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <style is:inline set:html={brandVars} />
+    {jsonLd.map((obj) => <script type="application/ld+json" is:inline set:html={JSON.stringify(obj)} />)}
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col pb-20 md:pb-0">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"
+      >Skip to content</a
+    >
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <MobileCallBar />
+    {
+      integrations.cloudflareAnalyticsToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: integrations.cloudflareAnalyticsToken })}
+        />
+      )
+    }
+  </body>
+</html>

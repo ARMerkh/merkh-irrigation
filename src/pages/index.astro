@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Photo from "../components/Photo.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import PhoneIcon from "../components/PhoneIcon.astro";
+import { business, home, services, serviceArea, telHref, cityList } from "../config/site";
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-ink text-white">
+    <Photo
+      name={home.heroImage}
+      alt={home.heroImageAlt}
+      priority
+      sizes="100vw"
+      widths={[640, 960, 1280, 1920]}
+      class="absolute inset-0 -z-10 h-full w-full object-cover opacity-45"
+    />
+    <div class="container-page py-16 sm:py-24 lg:py-28">
+      <p class="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
+        Serving {cityList}
+      </p>
+      <h1 class="max-w-3xl text-4xl text-white sm:text-5xl lg:text-6xl">{home.heroHeadline}</h1>
+      <p class="mt-5 max-w-2xl text-lg text-white/90 sm:text-xl">{home.heroSubhead}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={telHref} class="btn-call px-7 text-xl">
+          <PhoneIcon class="h-6 w-6" />
+          Call {business.phone}
+        </a>
+        <a href="/quote/" class="btn-outline px-7 text-xl">Get a Free Quote</a>
+      </div>
+      <ul class="mt-8 flex flex-col gap-2 text-base text-white/90 sm:flex-row sm:gap-6">
+        {
+          home.trustPoints.map((point) => (
+            <li class="flex items-center gap-2">
+              <svg class="h-5 w-5 flex-none text-cta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z" clip-rule="evenodd" /></svg>
+              {point}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="container-page py-16" aria-labelledby="services-heading">
+    <div class="max-w-2xl">
+      <h2 id="services-heading" class="text-3xl sm:text-4xl">What we do</h2>
+      <p class="mt-3 text-lg">
+        From a single broken head to a full new system, we handle residential irrigation start to finish.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="bg-primary-light py-16" aria-labelledby="why-heading">
+    <div class="container-page">
+      <h2 id="why-heading" class="text-3xl sm:text-4xl">Why homeowners call us back</h2>
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        {
+          home.whyUs.map((item) => (
+            <div>
+              <h3 class="text-xl">{item.title}</h3>
+              <p class="mt-2 text-lg leading-relaxed">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section class="container-page py-16" aria-labelledby="area-heading">
+    <div class="grid gap-10 md:grid-cols-2 md:items-center">
+      <div>
+        <h2 id="area-heading" class="text-3xl sm:text-4xl">Local to {serviceArea.regionName}</h2>
+        <p class="mt-3 text-lg leading-relaxed">
+          We work in {cityList} and the neighborhoods around them. Being close means shorter drive times and
+          quicker help when a valve sticks open on a Saturday.
+        </p>
+        <a href="/service-area/" class="mt-4 inline-block text-lg font-semibold">See every area we cover &rarr;</a>
+      </div>
+      <ul class="grid grid-cols-2 gap-3">
+        {
+          serviceArea.cities.map((city) => (
+            <li class="rounded-xl border border-black/10 bg-white p-4 text-center text-lg font-semibold shadow-sm">
+              {city.name}, {serviceArea.stateCode}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

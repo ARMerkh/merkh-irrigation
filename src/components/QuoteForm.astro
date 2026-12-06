@@ -1,0 +1,123 @@
+---
+import { services, integrations, business, telHref, cityNames } from "../config/site";
+---
+
+<!--
+  Works without JavaScript (plain POST, the Worker redirects to /thanks/).
+  With JavaScript, it submits in place and shows the result without leaving
+  the page.
+-->
+<form id="quote-form" action="/api/quote" method="post" class="space-y-5" novalidate>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="field-label">Name <span class="text-red-700" aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" class="field-input" />
+    </div>
+    <div>
+      <label for="phone" class="field-label">Phone <span class="text-red-700" aria-hidden="true">*</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" class="field-input" />
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="email" class="field-label">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" class="field-input" aria-describedby="email-hint" />
+      <p id="email-hint" class="mt-1 text-sm text-gray-700">Optional, if you'd like the quote in writing.</p>
+    </div>
+    <div>
+      <label for="city" class="field-label">Address or city <span class="text-red-700" aria-hidden="true">*</span></label>
+      <input id="city" name="city" type="text" autocomplete="street-address" required maxlength="200" class="field-input" list="city-options" />
+      <datalist id="city-options">
+        {cityNames.map((c) => <option value={c} />)}
+      </datalist>
+    </div>
+  </div>
+
+  <div>
+    <label for="service" class="field-label">What do you need? <span class="text-red-700" aria-hidden="true">*</span></label>
+    <select id="service" name="service" required class="field-input">
+      <option value="">Choose a service</option>
+      {services.map((s) => <option value={s.name}>{s.name}</option>)}
+      <option value="Not sure / something else">Not sure / something else</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class="field-label">Tell us a little about it</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      maxlength="3000"
+      class="field-input"
+      placeholder="e.g. Zone 3 won't turn on, and there's a soggy spot by the driveway."></textarea>
+  </div>
+
+  <!-- Honeypot: hidden from people, tempting to bots. Must stay empty. -->
+  <div class="hp-field" aria-hidden="true">
+    <label for="company_website">Leave this field empty</label>
+    <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="cf-turnstile" data-sitekey={integrations.turnstileSiteKey} data-size="flexible"></div>
+
+  <p class="text-sm text-gray-700"><span class="text-red-700" aria-hidden="true">*</span> Required</p>
+
+  <div id="form-status" tabindex="-1" role="status" aria-live="polite" class="hidden rounded-lg p-4 text-base"></div>
+
+  <button type="submit" class="btn-primary w-full text-lg sm:w-auto">Send My Quote Request</button>
+
+  <p class="text-sm text-gray-700">
+    Rather talk? Call <a href={telHref} class="font-semibold">{business.phone}</a>.
+  </p>
+</form>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status") as HTMLDivElement | null;
+
+  function show(kind: "ok" | "error", text: string) {
+    if (!status) return;
+    status.textContent = text;
+    status.className =
+      "rounded-lg p-4 text-base " +
+      (kind === "ok" ? "bg-primary-light text-ink border border-primary" : "bg-red-50 text-red-900 border border-red-700");
+    status.focus?.();
+  }
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const original = button.textContent;
+    button.disabled = true;
+    button.textContent = "Sending…";
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+      if (res.ok && data.ok) {
+        form.reset();
+        form.querySelectorAll("input, select, textarea, button").forEach((el) => ((el as HTMLInputElement).disabled = true));
+        show("ok", data.message ?? "Thanks! We got your request.");
+        button.textContent = "Sent";
+        return;
+      }
+      show("error", data.message ?? "Something went wrong. Please call us instead.");
+    } catch {
+      show("error", "We couldn't send that. Check your connection, or just give us a call.");
+    }
+    // Turnstile tokens are single-use, so get a fresh one before retrying.
+    (window as any).turnstile?.reset();
+    button.disabled = false;
+    button.textContent = original;
+  });
+</script>

@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local `npx wrangler dev`. Never commit .dev.vars.
+# Cloudflare's always-pass Turnstile test secret (pairs with the test site key
+# in src/config/site.ts). Use your real secret only in production.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Uncomment to send through Resend instead of Cloudflare Email Sending.
+# RESEND_API_KEY=re_xxxxxxxx

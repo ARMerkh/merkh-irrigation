@@ -1,0 +1,34 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Worker name. Change per client (e.g. "acme-irrigation-site").
+  "name": "merkh-irrigation",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "upload_source_maps": true,
+  "assets": {
+    // Astro's static build output.
+    "directory": "./dist",
+    // Pretty 404 page from src/pages/404.astro.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // Static files are served first. Only /api/* runs the Worker, so page
+    // views never count against Worker request limits.
+    "run_worker_first": ["/api/*"]
+  },
+  // Cloudflare Email Sending (needs the Workers Paid plan and the sending
+  // domain onboarded in Email Service). On the free plan, delete this block
+  // and set RESEND_API_KEY instead. See README > "Quote form email".
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    // Optional overrides. Leave empty to use the email in src/config/site.ts.
+    // LEAD_TO_EMAIL: where quote requests are delivered.
+    // LEAD_FROM_EMAIL: sender address; must be on a domain verified with your
+    // email provider (e.g. quotes@yourdomain.com).
+    "LEAD_TO_EMAIL": "",
+    "LEAD_FROM_EMAIL": ""
+  },
+  "observability": { "enabled": true }
+  // Secrets (never commit these; set with `npx wrangler secret put <NAME>`):
+  //   TURNSTILE_SECRET_KEY  required
+  //   RESEND_API_KEY        only if using Resend instead of Cloudflare Email
+}

@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { services, cityList, serviceArea } from "../../config/site";
+import { breadcrumbSchema } from "../../lib/schema";
+---
+
+<BaseLayout
+  title="Irrigation Services"
+  description={`Sprinkler installation, repair, drip irrigation, smart controllers, winterization and backflow testing in ${cityList}, ${serviceArea.stateCode}.`}
+  schema={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }])]}
+>
+  <section class="bg-primary-light py-12 sm:py-16">
+    <div class="container-page max-w-3xl">
+      <h1 class="text-4xl sm:text-5xl">Irrigation services</h1>
+      <p class="mt-4 text-lg leading-relaxed">
+        Everything your sprinkler system needs, from the first design to the yearly checkup. Pick a service to
+        see what's included, or call and describe what's going on. We'll tell you what it sounds like.
+      </p>
+    </div>
+  </section>
+  <section class="container-page py-12">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => <ServiceCard service={service} headingLevel="h2" />)}
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>

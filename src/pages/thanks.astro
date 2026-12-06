@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { quote, business, telHref } from "../config/site";
+---
+
+<!-- Shown after a no-JavaScript form submission. Kept out of the sitemap. -->
+<BaseLayout title="Thanks" noindex>
+  <section class="container-page max-w-2xl py-20 text-center">
+    <h1 class="text-4xl">Request received</h1>
+    <p class="mt-4 text-lg">{quote.successMessage}</p>
+    <p class="mt-6 text-lg">Need us sooner? Call <a href={telHref} class="font-semibold">{business.phone}</a>.</p>
+    <a href="/" class="btn-primary mt-8">Back to home</a>
+  </section>
+</BaseLayout>

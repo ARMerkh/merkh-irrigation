@@ -1,0 +1,64 @@
+---
+import { business, serviceArea, services, telHref, cityList } from "../config/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-primary-dark text-white">
+  <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="text-lg font-bold">{business.name}</p>
+      <p class="mt-2 text-white/85">Irrigation installation, repair, and service in {cityList}, {serviceArea.stateCode}.</p>
+      <p class="mt-4 text-sm text-white/85">
+        {business.license.label}<br />License #{business.license.number}
+        {business.backflowLicense.number && (
+          <>
+            <br />
+            {business.backflowLicense.label} #{business.backflowLicense.number}
+          </>
+        )}
+      </p>
+      {business.insured && <p class="mt-1 text-sm text-white/85">Licensed and insured</p>}
+    </div>
+
+    <div>
+      <h2 class="text-base font-bold text-white">Contact</h2>
+      <ul class="mt-3 space-y-2">
+        <li><a href={telHref} class="text-lg font-semibold text-white">{business.phone}</a></li>
+        <li><a href={`mailto:${business.email}`} class="text-white">{business.email}</a></li>
+        <li class="text-white/85">{business.hoursText}</li>
+        {
+          business.google.reviewsUrl && (
+            <li>
+              <a href={business.google.reviewsUrl} class="text-white underline" rel="noopener">
+                Read our Google reviews
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-base font-bold text-white">Services</h2>
+      <ul class="mt-3 space-y-2">
+        {services.map((s) => <li><a href={`/services/${s.slug}/`} class="text-white">{s.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-base font-bold text-white">Service Area</h2>
+      <ul class="mt-3 space-y-2">
+        {serviceArea.cities.map((c) => <li class="text-white/85">{c.name}, {serviceArea.stateCode}</li>)}
+      </ul>
+      <a href="/service-area/" class="mt-3 inline-block text-white underline">See the full service area</a>
+    </div>
+  </div>
+  <div class="border-t border-white/15">
+    <div class="container-page flex flex-col gap-2 py-5 text-sm text-white/80 sm:flex-row sm:justify-between">
+      <p>&copy; {year} {business.name}. All rights reserved.</p>
+      <p>
+        <a href={business.license.verifyUrl} class="text-white/80 underline" rel="noopener">Verify a TCEQ license</a>
+      </p>
+    </div>
+  </div>
+</footer>
