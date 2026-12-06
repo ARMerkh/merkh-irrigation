@@ -18,7 +18,7 @@ All business details live in **one file**, [`src/config/site.ts`](src/config/sit
 
 1. [Project layout](#project-layout)
 2. [Local development](#local-development)
-3. [Deploying (Workers Builds)](#deploying-workers-builds)
+3. [Deploying (GitHub Actions)](#deploying-github-actions)
 4. [Secrets](#secrets)
 5. [Turnstile setup](#turnstile-setup)
 6. [Quote form email](#quote-form-email)
@@ -75,26 +75,25 @@ Other scripts:
 | `npm run check` | Type-checks the Astro pages and the Worker |
 | `npm run launch-check` | Lists every placeholder and `TODO:` still in the site; exits 1 if any remain |
 | `npm run cf-typegen` | Regenerates Worker runtime types after changing `wrangler.jsonc` |
-| `npm run deploy` | Builds and deploys from your machine (Workers Builds normally does this) |
+| `npm run deploy` | Builds and deploys from your machine (GitHub Actions normally does this) |
 
-## Deploying (Workers Builds)
+## Deploying (GitHub Actions)
 
-The site deploys automatically on every push to `main` through [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/).
+The site deploys automatically on every push to `main` through the [Deploy to Cloudflare Workers](.github/workflows/deploy.yml) GitHub Actions workflow: it installs, type checks, builds, then runs `wrangler deploy`. You can also run it by hand from the repo's **Actions** tab.
 
 **One-time setup:**
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Import a repository** and pick this GitHub repo.
-2. Settings:
-   - **Project name:** must match `"name"` in `wrangler.jsonc` (currently `merkh-irrigation`).
-   - **Production branch:** `main`
-   - **Build command:** `npm run build`
-   - **Deploy command:** `npx wrangler deploy`
-   - **Root directory:** `/`
-3. Save and deploy. The site comes up on a `*.workers.dev` URL.
+1. In Cloudflare, go to **My Profile → API Tokens → Create Token** and use the **Edit Cloudflare Workers** template, scoped to your account.
+2. In GitHub, go to **Settings → Secrets and variables → Actions** and add two repository secrets:
+   - `CLOUDFLARE_API_TOKEN`: the token from step 1.
+   - `CLOUDFLARE_ACCOUNT_ID`: shown on the Cloudflare **Workers & Pages** overview page.
+3. Push to `main` (or run the workflow by hand). The Worker name comes from `"name"` in `wrangler.jsonc` (currently `merkh-irrigation`).
 4. Add the [secrets](#secrets) (the form won't work until `TURNSTILE_SECRET_KEY` is set).
 5. Once the domain is bought and on Cloudflare: Worker → **Settings → Domains & Routes → Add → Custom domain**, add both `example.com` and `www.example.com`. Then update `business.url` in `site.ts` so canonical URLs and the sitemap use the real domain.
 
-Pull requests get preview builds automatically if you turn on non-production branch builds in the same settings page.
+Don't also connect the repo through Cloudflare's Workers Builds, or every push deploys twice.
+
+**Private until launch:** `wrangler.jsonc` sets `"workers_dev": false` and `"preview_urls": false`, so the Worker has no public URL. Turn `workers_dev` back on only once Cloudflare Access protects the Worker, or when the custom domain goes live.
 
 How routing works: `wrangler.jsonc` points `assets.directory` at `./dist` and sets `run_worker_first: ["/api/*"]`. Every other request is served straight from static assets, which are free and don't count toward Worker request limits. Unknown URLs get the custom `404.html`.
 
