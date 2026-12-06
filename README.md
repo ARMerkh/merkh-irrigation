@@ -94,6 +94,8 @@ The site deploys automatically on every push to `main` through [Workers Builds](
 4. Add the [secrets](#secrets) (the form won't work until `TURNSTILE_SECRET_KEY` is set).
 5. Once the domain is bought and on Cloudflare: Worker → **Settings → Domains & Routes → Add → Custom domain**, add both `example.com` and `www.example.com`. Then update `business.url` in `site.ts` so canonical URLs and the sitemap use the real domain.
 
+**Private until launch:** Cloudflare Access (Zero Trust) puts a login page in front of the `workers.dev` URL, its preview URLs and the custom domain. If you rename the Worker, add the new hostnames to the Access application, or the site goes public.
+
 Pull requests get preview builds automatically if you turn on non-production branch builds in the same settings page.
 
 How routing works: `wrangler.jsonc` points `assets.directory` at `./dist` and sets `run_worker_first: ["/api/*"]`. Every other request is served straight from static assets, which are free and don't count toward Worker request limits. Unknown URLs get the custom `404.html`.
