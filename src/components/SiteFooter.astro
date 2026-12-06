@@ -26,7 +26,6 @@ const year = new Date().getFullYear();
       <ul class="mt-4 space-y-2">
         <li><a href={telHref} class="text-xl font-bold text-navy no-underline hover:underline">{business.phone}</a></li>
         <li><a href={`mailto:${business.email}`} class="text-green">{business.email}</a></li>
-        <li>{business.hoursText}</li>
         <li class="pt-2"><a href={cta.primaryHref} class="text-green">{cta.primary}</a></li>
         {business.google.reviewsUrl && (
           <li><a href={business.google.reviewsUrl} class="text-green" rel="noopener">Read our Google reviews</a></li>

@@ -1,6 +1,5 @@
 import { business, serviceArea, services, audiences, seo, cityNames } from "../config/site";
 
-const day = (d: string) => `https://schema.org/${d}`;
 export const businessId = `${business.url}/#business`;
 const areaServed = () =>
   cityNames.map((name) => ({ "@type": "City", name: `${name}, ${serviceArea.stateCode}` }));
@@ -31,12 +30,6 @@ export function businessSchema() {
     },
     geo: { "@type": "GeoCoordinates", latitude: business.geo.latitude, longitude: business.geo.longitude },
     areaServed: areaServed(),
-    openingHoursSpecification: business.hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: h.days.map(day),
-      opens: h.opens,
-      closes: h.closes,
-    })),
     hasCredential: {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "license",

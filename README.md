@@ -177,7 +177,7 @@ With the test secret in `.dev.vars`, Turnstile accepts the dummy token and the s
 
 1. **Copy the repo** (GitHub "Use this template", or clone and push to a new repo).
 2. **Edit `src/config/site.ts`.** Top to bottom:
-   - `business`: name, owner, phone (both formats), email, domain, license numbers, hours, Google Business Profile links, address (leave `street` empty for a service-area business).
+   - `business`: name, owner, phone (both formats), email, domain, license numbers, Google Business Profile links, address (leave `street` empty for a service-area business).
    - `serviceArea`: cities and a one-line neighborhood note for each.
    - `services`: add, remove, or rewrite. Each one gets a card and its own page at `/services/<slug>/` automatically.
    - `audiences`: the Home Irrigation and Commercial Irrigation pages (problems, approach, featured services). Add or remove customer types here.
