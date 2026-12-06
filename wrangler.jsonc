@@ -21,10 +21,12 @@
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     // Optional overrides. Leave empty to use the email in src/config/site.ts.
-    // LEAD_TO_EMAIL: where quote requests are delivered.
+    // LEAD_TO_EMAIL: where quote requests are delivered. Set it as a secret in
+    // the dashboard (not here) so a personal inbox stays out of this public
+    // repo. On the Workers Free plan it must be a verified Email Routing
+    // destination address.
     // LEAD_FROM_EMAIL: sender address; must be on a domain verified with your
     // email provider (e.g. quotes@yourdomain.com).
-    "LEAD_TO_EMAIL": "",
     "LEAD_FROM_EMAIL": "quotes@merkhirrigation.com"
   },
   "observability": { "enabled": true },
@@ -33,11 +35,11 @@
   "previews": {
     "send_email": [{ "name": "EMAIL" }],
     "vars": {
-      "LEAD_TO_EMAIL": "",
       "LEAD_FROM_EMAIL": "quotes@merkhirrigation.com"
     }
   }
   // Secrets (never commit these; set with `npx wrangler secret put <NAME>`):
   //   TURNSTILE_SECRET_KEY  required
   //   RESEND_API_KEY        only if using Resend instead of Cloudflare Email
+  //   LEAD_TO_EMAIL         inbox for quote requests (see vars above)
 }

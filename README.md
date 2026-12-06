@@ -117,7 +117,7 @@ Non-secret settings are `vars` in `wrangler.jsonc`:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `LEAD_TO_EMAIL` | `business.email` from `site.ts` | Where service requests are delivered |
+| `LEAD_TO_EMAIL` | `business.email` from `site.ts` | Where service requests are delivered. Set as a secret, not in `wrangler.jsonc`. On the Workers Free plan it must be a verified Email Routing destination |
 | `LEAD_FROM_EMAIL` | `quotes@<domain from business.url>` | Sender address. Must be on a domain verified with your email provider |
 
 ## Turnstile setup
