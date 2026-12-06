@@ -1,0 +1,188 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Photo from "../components/Photo.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import Icon from "../components/Icon.astro";
+import { business, home, audiences, services, serviceArea, serviceAreaImage, reviews, cta, telHref } from "../config/site";
+---
+
+<BaseLayout>
+  <!-- Hero: badges, headline, buttons, and an arched photo with a note card. -->
+  <section class="pt-6 pb-16 sm:pt-10 sm:pb-24">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <ul class="flex flex-wrap gap-2" aria-label="Why Merkh">
+          {home.badges.map((b) => (
+            <li class="pill"><Icon name="check" class="h-3.5 w-3.5" /> {b}</li>
+          ))}
+        </ul>
+        <h1 class="mt-6 text-[2.6rem] sm:text-[3.5rem] lg:text-[3.9rem]">{home.headline}</h1>
+        <p class="mt-5 max-w-xl text-lg sm:text-xl">{home.subhead}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={cta.primaryHref} class="btn-navy text-lg">{cta.primary}</a>
+          <a href={telHref} class="btn-line-dark text-lg"><Icon name="phone" class="h-5 w-5" /> {business.phone}</a>
+        </div>
+      </div>
+      <div class="relative pb-10 pl-6 sm:pl-10">
+        <Photo
+          name={home.heroImage}
+          alt={home.heroImageAlt}
+          priority
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          widths={[480, 720, 960, 1200]}
+          class="aspect-[6/7] w-full rounded-t-[999px] rounded-b-[28px] object-cover sm:aspect-[5/5]"
+        />
+        <div class="card absolute bottom-0 left-0 flex max-w-[19rem] items-center gap-3 px-5 py-4">
+          <span class="icon-dot"><Icon name="clock" class="h-6 w-6" /></span>
+          <div>
+            <p class="font-bold text-navy">{home.heroNote.title}</p>
+            <p class="text-sm text-muted">{home.heroNote.text}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems customers recognize -->
+  <section class="section bg-white" aria-labelledby="fix-heading">
+    <div class="wrap text-center">
+      <p class="label">{home.problemsHeading}</p>
+      <h2 id="fix-heading" class="mt-4 text-[2.2rem] sm:text-[2.8rem]">Sound familiar?</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-lg text-muted">{home.problemsIntro}</p>
+      <ul class="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
+        {
+          home.problems.map((p) => (
+            <li class="card flex items-start gap-4 p-6">
+              <span class="icon-dot"><Icon name={p.icon} class="h-6 w-6" /></span>
+              <div>
+                <h3 class="font-sans text-lg font-bold">{p.title}</h3>
+                <p class="mt-1 text-body">{p.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="/services/sprinkler-repair/" class="btn-tint mt-8">
+        About sprinkler repair <Icon name="arrow" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Home Irrigation and Commercial Irrigation -->
+  <section class="section" aria-labelledby="who-heading">
+    <div class="wrap">
+      <div class="text-center">
+        <p class="label">Who we work with</p>
+        <h2 id="who-heading" class="mt-4 text-[2.2rem] sm:text-[2.8rem]">Homes and commercial properties</h2>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        {
+          audiences.map((a) => (
+            <article class="card group relative flex flex-col p-4">
+              <Photo
+                name={a.image}
+                alt={a.imageAlt}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                widths={[480, 720, 960]}
+                class="aspect-[16/10] w-full rounded-2xl object-cover"
+              />
+              <div class="flex flex-1 flex-col px-3 pt-6 pb-3">
+                <h3 class="text-[1.9rem]">
+                  <a href={`/${a.slug}/`} class="text-navy no-underline after:absolute after:inset-0">{a.name}</a>
+                </h3>
+                <p class="mt-2 flex-1 text-lg">{a.summary}</p>
+                <span class="btn-tint mt-5 self-start" aria-hidden="true">
+                  Learn more <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section bg-white" aria-labelledby="services-heading">
+    <div class="wrap">
+      <div class="text-center">
+        <p class="label">Services</p>
+        <h2 id="services-heading" class="mt-4 text-[2.2rem] sm:text-[2.8rem]">How we can help</h2>
+      </div>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section bg-soft-tint" aria-labelledby="how-heading">
+    <div class="wrap">
+      <h2 id="how-heading" class="text-center text-[2.2rem] sm:text-[2.8rem]">Easy as 1, 2, 3</h2>
+      <ol class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+          home.steps.map((s, i) => (
+            <li class="card flex flex-col items-center p-8 text-center">
+              <span class="flex h-14 w-14 items-center justify-center rounded-full bg-green text-xl font-bold text-white" aria-hidden="true">{i + 1}</span>
+              <h3 class="mt-4 text-[1.4rem]">{s.title}</h3>
+              <p class="mt-2">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Reviews (hidden when the reviews list in site.ts is empty) -->
+  {reviews.length > 0 && (
+    <section class="section bg-white" aria-labelledby="reviews-heading">
+      <div class="wrap">
+        <h2 id="reviews-heading" class="text-center text-[2.2rem] sm:text-[2.8rem]">What neighbors say</h2>
+        <ul class="mt-10 grid gap-5 md:grid-cols-3">
+          {reviews.map((r) => (
+            <li class="card flex flex-col p-7">
+              <span class="flex gap-0.5 text-green" role="img" aria-label="5 out of 5 stars">
+                {[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-5 w-5" />)}
+              </span>
+              <blockquote class="mt-4 flex-1 text-lg">{r.quote}</blockquote>
+              <p class="mt-5 flex items-center gap-3 font-semibold text-navy">
+                <span class="icon-dot h-11 w-11 font-serif text-lg" aria-hidden="true">{r.name.replace(/^\[/, "").charAt(0)}</span>
+                {r.name}, {r.city}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- Service area -->
+  <section class="section" aria-labelledby="area-heading">
+    <div class="wrap">
+      <div class="card grid items-center gap-6 p-4 md:grid-cols-[1.15fr_1fr]">
+        <Photo
+          name={serviceAreaImage.name}
+          alt={serviceAreaImage.alt}
+          sizes="(min-width: 768px) 55vw, 100vw"
+          widths={[480, 720, 960]}
+          class="aspect-[7/5] w-full rounded-2xl object-cover"
+        />
+        <div class="p-3 sm:p-6">
+          <h2 id="area-heading" class="text-[2rem] sm:text-[2.4rem]">Proudly serving {serviceArea.regionName}</h2>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {serviceArea.cities.map((c) => (
+              <li class="pill"><Icon name="pin" class="h-4 w-4" /> {c.name}</li>
+            ))}
+          </ul>
+          <p class="mt-5 text-lg">{serviceArea.outsideNote}</p>
+          <a href="/service-area/" class="btn-tint mt-6">
+            Neighborhoods we cover <Icon name="arrow" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaPanel />
+</BaseLayout>

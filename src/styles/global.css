@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/*
+ * Merkh Irrigation, "Neighborly" style direction.
+ * Palette and fonts are injected from src/config/site.ts as --mk-* variables
+ * (see BaseLayout). Look and feel follows the brand guidelines PDF: Warm White
+ * pages, Field Navy headings and hero, Forest Green labels, Soft Green action
+ * on navy, Georgia headings. Neighborly adds pill buttons, rounded
+ * cards with soft shadows, tinted icon badges and rounded photos.
+ */
+@theme inline {
+  --color-navy: var(--mk-navy);
+  --color-green: var(--mk-green);
+  --color-warm: var(--mk-white);
+  --color-soft: var(--mk-soft);
+  --color-soft-tint: var(--mk-soft-tint);
+  --color-line: var(--mk-line);
+  --color-body: var(--mk-body);
+  --color-muted: var(--mk-muted);
+  --font-sans: var(--mk-font-body);
+  --font-serif: var(--mk-font-heading);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-warm font-sans text-body antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply font-serif font-normal text-navy;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  a {
+    @apply text-green underline decoration-1 underline-offset-3;
+  }
+  a:hover {
+    @apply decoration-2;
+  }
+  :focus-visible {
+    outline: 3px solid var(--mk-green);
+    outline-offset: 3px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--mk-soft);
+  }
+}
+
+/* Page width and section rhythm */
+@utility wrap {
+  @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+}
+@utility section {
+  @apply py-14 sm:py-20;
+}
+
+/* Small uppercase label, as used throughout the guidelines. */
+@utility label {
+  @apply inline-flex items-center rounded-full bg-soft-tint px-4 py-1.5 text-sm font-semibold text-green;
+}
+
+/* Buttons: rounded pills (Neighborly direction), system sans. */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold no-underline transition-colors;
+}
+@utility btn-soft {
+  @apply btn bg-soft text-navy hover:bg-[#bcd8b0] hover:no-underline;
+}
+@utility btn-green {
+  @apply btn bg-green text-white hover:bg-[#10442a] hover:no-underline;
+}
+@utility btn-navy {
+  @apply btn bg-navy text-white hover:bg-[#0e3560] hover:no-underline;
+}
+@utility btn-line-light {
+  @apply btn border-2 border-white/80 text-white hover:border-white hover:bg-white/10 hover:no-underline;
+}
+@utility btn-line-dark {
+  @apply btn border-2 border-navy bg-white text-navy hover:bg-navy hover:text-white hover:no-underline;
+}
+@utility btn-tint {
+  @apply btn bg-soft-tint text-green hover:bg-[#d6e5cc] hover:no-underline;
+}
+
+/* Soft white card with rounded corners and a gentle shadow. */
+@utility card {
+  @apply rounded-[22px] bg-white shadow-[0_2px_0_rgba(9,40,74,0.05),0_10px_30px_rgba(9,40,74,0.08)];
+}
+/* Small rounded tag, e.g. "Common problems" or a city name. */
+@utility pill {
+  @apply inline-flex items-center gap-2 rounded-full bg-soft-tint px-4 py-2 text-sm font-semibold text-green;
+}
+/* Round tinted badge that holds an icon. */
+@utility icon-dot {
+  @apply inline-flex h-13 w-13 flex-none items-center justify-center rounded-full bg-soft-tint text-green;
+}
+/* Rounded photo corners. */
+@utility photo-round {
+  @apply rounded-[22px];
+}
+
+/* Form fields */
+@utility field-label {
+  @apply mb-1.5 block text-sm font-bold text-navy;
+}
+@utility field {
+  @apply block w-full rounded-xl border border-[#9aa39a] bg-white px-4 py-3 text-base text-body focus:border-green focus:outline-none focus:ring-2 focus:ring-green/25;
+}
+
+/* Honeypot: off-screen, still in the form. */
+.hp {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

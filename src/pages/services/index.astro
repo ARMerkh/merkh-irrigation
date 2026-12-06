@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import CtaPanel from "../../components/CtaPanel.astro";
+import Icon from "../../components/Icon.astro";
+import { services, audiences, cityList, serviceArea } from "../../config/site";
+import { breadcrumbSchema } from "../../lib/schema";
+---
+
+<BaseLayout
+  title="Irrigation Services"
+  description={`Sprinkler repair, seasonal servicing, controller upgrades, drip irrigation and backflow testing in ${cityList}, ${serviceArea.stateCode}.`}
+  schema={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }])]}
+>
+  <PageIntro
+    label="Services"
+    title="Irrigation repair and servicing"
+    intro="Pick the one that sounds closest. If you're not sure, call and describe what you're seeing."
+  />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => <ServiceCard service={s} level="h2" />)}
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2">
+        {audiences.map((a) => (
+          <a href={`/${a.slug}/`} class="card flex items-center justify-between p-6 font-bold text-navy no-underline hover:shadow-lg">
+            <span><span class="block text-sm font-normal text-muted">{a.summary}</span>{a.name}</span>
+            <Icon name="arrow" class="h-5 w-5 flex-none text-green" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaPanel />
+</BaseLayout>

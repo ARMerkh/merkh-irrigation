@@ -1,0 +1,62 @@
+---
+import { brand, business, audiences, services, serviceArea, telHref, cta } from "../config/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-white text-body">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+    <div>
+      <img
+        src={brand.logo.onLight}
+        alt={business.name}
+        width={brand.logo.width}
+        height={brand.logo.height}
+        loading="lazy"
+        class="h-auto w-[200px]"
+      />
+      <p class="mt-5 max-w-xs">{business.summary}</p>
+      <p class="mt-5 text-sm">
+        {business.license.label}<br />License #{business.license.number}
+        {business.backflowLicense.number && (
+          <><br />{business.backflowLicense.label} #{business.backflowLicense.number}</>
+        )}
+        {business.insured && <><br />Licensed and insured</>}
+      </p>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-sm font-bold text-navy">Contact</h2>
+      <ul class="mt-4 space-y-2">
+        <li><a href={telHref} class="text-xl font-bold text-navy no-underline hover:underline">{business.phone}</a></li>
+        <li><a href={`mailto:${business.email}`} class="text-green">{business.email}</a></li>
+        <li>{business.hoursText}</li>
+        <li class="pt-2"><a href={cta.primaryHref} class="text-green">{cta.primary}</a></li>
+        {business.google.reviewsUrl && (
+          <li><a href={business.google.reviewsUrl} class="text-green" rel="noopener">Read our Google reviews</a></li>
+        )}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-sm font-bold text-navy">Services</h2>
+      <ul class="mt-4 space-y-2">
+        {audiences.map((a) => <li><a href={`/${a.slug}/`} class="text-green">{a.name}</a></li>)}
+        {services.map((s) => <li><a href={`/services/${s.slug}/`} class="text-body no-underline hover:underline">{s.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-sm font-bold text-navy">Service area</h2>
+      <ul class="mt-4 space-y-2">
+        {serviceArea.cities.map((c) => <li>{c.name}, {serviceArea.stateCode}</li>)}
+      </ul>
+      <a href="/service-area/" class="mt-4 inline-block text-green">Full service area</a>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="wrap flex flex-col gap-2 py-5 text-sm text-muted sm:flex-row sm:justify-between">
+      <p>&copy; {year} {business.name}</p>
+      <a href={business.license.verifyUrl} class="text-muted" rel="noopener">Verify a TCEQ license</a>
+    </div>
+  </div>
+</footer>

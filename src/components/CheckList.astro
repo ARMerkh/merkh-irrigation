@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  items: string[];
+  class?: string;
+}
+const { items, class: className = "" } = Astro.props;
+---
+<ul class={`space-y-3 ${className}`}>
+  {items.map((item) => (
+    <li class="flex gap-3">
+      <span class="mt-0.5 inline-flex h-6 w-6 flex-none items-center justify-center rounded-full bg-soft-tint text-green">
+        <Icon name="check" class="h-3.5 w-3.5" />
+      </span>
+      <span>{item}</span>
+    </li>
+  ))}
+</ul>

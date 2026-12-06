@@ -1,0 +1,17 @@
+---
+// Page heading: tag pill, large Georgia title, one-line subtitle.
+interface Props {
+  label: string;
+  title: string;
+  intro?: string;
+}
+const { label, title, intro } = Astro.props;
+---
+<section>
+  <div class="wrap pt-10 pb-8 text-center sm:pt-16 sm:pb-12">
+    <p class="label">{label}</p>
+    <h1 class="mx-auto mt-4 max-w-4xl text-[2.5rem] sm:text-[3.5rem]">{title}</h1>
+    {intro && <p class="mx-auto mt-4 max-w-2xl text-lg text-muted sm:text-xl">{intro}</p>}
+    <slot />
+  </div>
+</section>

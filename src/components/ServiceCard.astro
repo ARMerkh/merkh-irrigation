@@ -1,0 +1,20 @@
+---
+import Icon from "./Icon.astro";
+import type { Service } from "../config/site";
+interface Props {
+  service: Service;
+  level?: "h2" | "h3";
+}
+const { service, level = "h3" } = Astro.props;
+const H = level;
+---
+<article class="card group relative flex flex-col p-7 transition-shadow hover:shadow-[0_2px_0_rgba(9,40,74,0.05),0_16px_40px_rgba(9,40,74,0.14)]">
+  <span class="icon-dot"><Icon name={service.icon} class="h-6 w-6" /></span>
+  <H class="mt-5 text-[1.4rem]">
+    <a href={`/services/${service.slug}/`} class="text-navy no-underline after:absolute after:inset-0">{service.name}</a>
+  </H>
+  <p class="mt-2 flex-1 text-body">{service.summary}</p>
+  <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-green" aria-hidden="true">
+    Learn more <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+  </span>
+</article>

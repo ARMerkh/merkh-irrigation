@@ -1,0 +1,33 @@
+---
+import { Picture } from "astro:assets";
+import { getPhoto } from "../lib/photos";
+
+interface Props {
+  /** File name in src/assets/photos/. */
+  name: string;
+  alt: string;
+  /** Responsive sizes attribute, e.g. "(min-width: 768px) 50vw, 100vw". */
+  sizes?: string;
+  widths?: number[];
+  class?: string;
+  /** Set true for the main above-the-fold image (hero). */
+  priority?: boolean;
+}
+
+const { name, alt, sizes = "100vw", widths = [400, 640, 960, 1280], class: className, priority = false } =
+  Astro.props;
+const src = getPhoto(name);
+const usableWidths = widths.filter((w) => w <= src.width);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={["avif", "webp"]}
+  widths={usableWidths.length ? usableWidths : [src.width]}
+  sizes={sizes}
+  class={className}
+  loading={priority ? "eager" : "lazy"}
+  fetchpriority={priority ? "high" : "auto"}
+  decoding={priority ? "sync" : "async"}
+/>

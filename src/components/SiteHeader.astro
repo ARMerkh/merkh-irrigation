@@ -1,0 +1,78 @@
+---
+import Icon from "./Icon.astro";
+import { brand, business, cta, nav, telHref, cityList } from "../config/site";
+
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href || path.startsWith(href) ? "page" : undefined);
+const { logo } = brand;
+---
+
+<!-- Soft green strip with the service area and phone number. -->
+<div class="hidden bg-soft-tint text-sm font-semibold text-green sm:block">
+  <div class="wrap flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2 text-center">
+    <span>Friendly local service in {cityList}</span>
+    <a href={telHref} class="inline-flex items-center gap-1.5 text-green no-underline hover:underline">
+      <Icon name="phone" class="h-3.5 w-3.5" /> {business.phone}
+    </a>
+  </div>
+</div>
+<header class="relative z-40 bg-warm/95 backdrop-blur lg:sticky lg:top-0">
+  <div class="wrap flex items-center justify-between gap-6 py-3">
+    <a href="/" aria-label={logo.homeLinkLabel} class="block flex-none py-1.5">
+      <img
+        src={logo.onLight}
+        alt=""
+        width={logo.width}
+        height={logo.height}
+        style={`--w-m:${logo.headerWidthMobile}px;--w-d:${logo.headerWidthDesktop}px`}
+        class="h-auto w-(--w-m) lg:w-(--w-d)"
+      />
+    </a>
+
+    <nav aria-label="Main" class="card hidden rounded-full p-1.5 lg:block">
+      <ul class="flex items-center gap-1 text-[0.95rem] whitespace-nowrap">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={current(item.href)}
+                class="block rounded-full px-4 py-2 font-semibold text-navy no-underline hover:bg-soft-tint aria-[current=page]:bg-soft-tint aria-[current=page]:text-green"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a href={cta.primaryHref} class="btn-green hidden whitespace-nowrap lg:inline-flex">{cta.primary}</a>
+
+    <details class="group lg:hidden">
+      <summary
+        class="card flex h-12 w-12 cursor-pointer list-none items-center justify-center rounded-full text-navy [&::-webkit-details-marker]:hidden"
+        aria-label="Menu"
+      >
+        <Icon name="menu" class="h-6 w-6 group-open:hidden" />
+        <Icon name="close" class="hidden h-6 w-6 group-open:block" />
+      </summary>
+      <nav aria-label="Mobile" class="absolute inset-x-3 top-full mt-1">
+        <ul class="card space-y-1 p-3">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={current(item.href)} class="block rounded-2xl px-4 py-3 text-lg font-semibold text-navy no-underline aria-[current=page]:bg-soft-tint">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li class="px-1 pt-2">
+            <a href={cta.primaryHref} class="btn-green w-full">{cta.primary}</a>
+          </li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

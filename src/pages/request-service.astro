@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import RequestForm from "../components/RequestForm.astro";
+import Icon from "../components/Icon.astro";
+import { request, business, telHref, cityList, serviceArea, home } from "../config/site";
+import { breadcrumbSchema } from "../lib/schema";
+---
+
+<BaseLayout
+  title="Request Service"
+  description={`Request irrigation repair or servicing from ${business.name} in ${cityList}, ${serviceArea.stateCode}. Free quotes.`}
+  schema={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Request Service", path: "/request-service/" }])]}
+>
+  <PageIntro label="Request service" title={request.headline} intro={request.intro} />
+
+  <div class="wrap grid gap-10 py-12 lg:grid-cols-[1.6fr_1fr] lg:py-16">
+    <div class="card p-5 sm:p-8">
+      <RequestForm />
+    </div>
+    <aside class="space-y-6">
+      <div class="on-navy rounded-[22px] bg-navy p-6 text-white">
+        <h2 class="text-[1.5rem] text-white">Water running that won't stop?</h2>
+        <p class="mt-2 text-white/90">Call instead. {business.hoursText}.</p>
+        <a href={telHref} class="btn-soft mt-5 w-full"><Icon name="phone" class="h-5 w-5" /> {business.phone}</a>
+      </div>
+      <div class="card p-6">
+        <p class="label">What happens next</p>
+        <ol class="mt-4 space-y-4">
+          {home.steps.map((s, i) => (
+            <li class="flex gap-3">
+              <span class="font-serif text-2xl leading-none text-green" aria-hidden="true">{i + 1}</span>
+              <span><strong class="text-navy">{s.title}.</strong> {s.text}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

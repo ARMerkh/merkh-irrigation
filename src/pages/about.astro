@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import Photo from "../components/Photo.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import { about, business, cityList, serviceArea } from "../config/site";
+import { breadcrumbSchema } from "../lib/schema";
+---
+
+<BaseLayout
+  title="About"
+  description={`${business.name}: ${business.summary} ${business.license.label} serving ${cityList}, ${serviceArea.stateCode}.`}
+  schema={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about/" }])]}
+>
+  <PageIntro label="About" title={about.headline} intro={about.intro} />
+
+  <section class="section">
+    <div class="wrap grid gap-12 md:grid-cols-[1fr_1.4fr] md:items-start">
+      <Photo name={about.image} alt={about.imageAlt} priority sizes="(min-width: 768px) 40vw, 100vw" widths={[400, 640, 1000]} class="aspect-[5/6] w-full object-cover rounded-[22px]" />
+      <div>
+        <div class="max-w-prose space-y-4 text-lg">{about.story.map((p) => <p>{p}</p>)}</div>
+        <dl class="mt-10 grid gap-4 sm:grid-cols-2">
+          <div class="card p-6">
+            <dt class="label">{business.license.label}</dt>
+            <dd class="mt-2 font-serif text-2xl text-navy">#{business.license.number}</dd>
+            <dd class="mt-1 text-sm"><a href={business.license.verifyUrl} rel="noopener">Look it up on the TCEQ site</a></dd>
+          </div>
+          {business.backflowLicense.number && (
+            <div class="card p-6">
+              <dt class="label">{business.backflowLicense.label}</dt>
+              <dd class="mt-2 font-serif text-2xl text-navy">#{business.backflowLicense.number}</dd>
+            </div>
+          )}
+          {business.insured && (
+            <div class="card p-6">
+              <dt class="label">Insurance</dt>
+              <dd class="mt-2 font-serif text-2xl text-navy">Fully insured</dd>
+              <dd class="mt-1 text-sm text-muted">Certificate available on request.</dd>
+            </div>
+          )}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <CtaPanel />
+</BaseLayout>

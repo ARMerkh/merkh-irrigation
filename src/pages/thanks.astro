@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { request, business, telHref } from "../config/site";
+---
+<!-- Shown after a no-JavaScript form post. Not in the sitemap. -->
+<BaseLayout title="Request received" noindex>
+  <PageIntro label="Request service" title="Request received" intro={request.success}>
+    <p class="mt-6 text-lg">Need us sooner? Call <a href={telHref} class="font-bold">{business.phone}</a>.</p>
+    <a href="/" class="btn-green mt-8">Back to home</a>
+  </PageIntro>
+</BaseLayout>

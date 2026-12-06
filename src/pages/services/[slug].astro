@@ -1,0 +1,87 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Photo from "../../components/Photo.astro";
+import CtaPanel from "../../components/CtaPanel.astro";
+import CheckList from "../../components/CheckList.astro";
+import Icon from "../../components/Icon.astro";
+import { services, business, cta, telHref, cityList, serviceArea, type Service } from "../../config/site";
+import { serviceSchema, breadcrumbSchema } from "../../lib/schema";
+
+export const getStaticPaths = (() =>
+  services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
+
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const path = `/services/${s.slug}/`;
+const others = services.filter((x) => x.slug !== s.slug);
+---
+
+<BaseLayout
+  title={`${s.name} in ${cityList}, ${serviceArea.stateCode}`}
+  description={s.metaDescription}
+  schema={[
+    serviceSchema(s.name, s.metaDescription, path),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services/" },
+      { name: s.name, path },
+    ]),
+  ]}
+>
+  <section>
+    <div class="wrap pt-8 pb-10 sm:pb-12">
+      <nav aria-label="Breadcrumb" class="text-sm">
+        <ol class="flex flex-wrap gap-1.5 text-muted">
+          <li><a href="/">Home</a> /</li>
+          <li><a href="/services/">Services</a> /</li>
+          <li aria-current="page">{s.name}</li>
+        </ol>
+      </nav>
+      <p class="label mt-8">{s.fit}</p>
+      <h1 class="mt-3 text-[2.5rem] sm:text-[3.5rem]">{s.name}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted sm:text-xl">{s.summary}</p>
+    </div>
+  </section>
+
+  <div class="wrap grid gap-12 py-12 lg:grid-cols-[1.6fr_1fr] lg:py-16">
+    <div>
+      <Photo name={s.image} alt={s.imageAlt} priority sizes="(min-width: 1024px) 60vw, 100vw" widths={[480, 720, 960, 1200]} class="aspect-[4/3] w-full object-cover rounded-[22px]" />
+
+      <h2 class="mt-12 text-[1.9rem]">Signs you need this</h2>
+      <CheckList items={s.signs} class="mt-5 text-lg" />
+
+      <h2 class="mt-12 text-[1.9rem]">How we handle it</h2>
+      <div class="mt-4 max-w-prose space-y-4 text-lg">{s.body.map((p) => <p>{p}</p>)}</div>
+      <p class="mt-4 text-lg">Available for homes and commercial properties in {cityList}, {serviceArea.stateCode}.</p>
+    </div>
+
+    <aside class="space-y-6 lg:sticky lg:top-32 lg:self-start">
+      <div class="card p-6">
+        <p class="label">What's included</p>
+        <CheckList items={s.includes} class="mt-4" />
+      </div>
+      <div class="on-navy rounded-[22px] bg-navy p-6 text-white">
+        <h2 class="text-[1.5rem] text-white">Need this done?</h2>
+        <p class="mt-2 text-white/90">Tell us what's going on. You'll know the price before we start.</p>
+        <div class="mt-5 flex flex-col gap-3">
+          <a href={`${cta.primaryHref}?service=${encodeURIComponent(s.name)}`} class="btn-soft">{cta.primary}</a>
+          <a href={telHref} class="btn-line-light"><Icon name="phone" class="h-4 w-4" /> {business.phone}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="bg-white py-12" aria-labelledby="more-heading">
+    <div class="wrap">
+      <h2 id="more-heading" class="text-[1.6rem]">Other services</h2>
+      <ul class="mt-5 flex flex-wrap gap-3">
+        {others.map((o) => (
+          <li><a href={`/services/${o.slug}/`} class="pill no-underline hover:bg-[#d6e5cc]">{o.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaPanel />
+</BaseLayout>
