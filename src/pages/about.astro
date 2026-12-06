@@ -25,12 +25,6 @@ import { breadcrumbSchema } from "../lib/schema";
             <dd class="mt-2 font-serif text-2xl text-navy">#{business.license.number}</dd>
             <dd class="mt-1 text-sm"><a href={business.license.verifyUrl} rel="noopener">Look it up on the TCEQ site</a></dd>
           </div>
-          {business.backflowLicense.number && (
-            <div class="card p-6">
-              <dt class="label">{business.backflowLicense.label}</dt>
-              <dd class="mt-2 font-serif text-2xl text-navy">#{business.backflowLicense.number}</dd>
-            </div>
-          )}
           {business.insured && (
             <div class="card p-6">
               <dt class="label">Insurance</dt>
