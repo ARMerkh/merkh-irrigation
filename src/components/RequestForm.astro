@@ -1,0 +1,122 @@
+---
+import { services, request, integrations, business, telHref, cityNames } from "../config/site";
+---
+
+<!--
+  Posts to the Worker at /api/quote. Without JavaScript it's a normal form post
+  and the Worker redirects to /thanks/. With JavaScript it submits in place.
+-->
+<form id="request-form" action="/api/quote" method="post" class="space-y-5" novalidate>
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="name" class="field-label">Name <span aria-hidden="true" class="text-green">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" class="field" />
+    </div>
+    <div>
+      <label for="phone" class="field-label">Phone <span aria-hidden="true" class="text-green">*</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" class="field" />
+    </div>
+    <div>
+      <label for="email" class="field-label">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" class="field" aria-describedby="email-hint" />
+      <p id="email-hint" class="mt-1 text-sm text-muted">Optional. Add it if you'd like a written quote.</p>
+    </div>
+    <div>
+      <label for="city" class="field-label">Address or city <span aria-hidden="true" class="text-green">*</span></label>
+      <input id="city" name="city" type="text" autocomplete="street-address" required maxlength="200" class="field" list="city-list" />
+      <datalist id="city-list">{cityNames.map((c) => <option value={c} />)}</datalist>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend class="field-label">Property type</legend>
+    <div class="flex flex-wrap gap-x-6 gap-y-2">
+      {request.propertyTypes.map((t, i) => (
+        <label class="flex min-h-11 items-center gap-2">
+          <input type="radio" name="property" value={t} checked={i === 0} class="h-5 w-5 accent-green" />
+          {t}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div>
+    <label for="service" class="field-label">What do you need? <span aria-hidden="true" class="text-green">*</span></label>
+    <select id="service" name="service" required class="field">
+      <option value="">Choose one</option>
+      {services.map((s) => <option value={s.name}>{s.name}</option>)}
+      <option value="Not sure">Not sure, something's wrong</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="message" class="field-label">What's going on?</label>
+    <textarea id="message" name="message" rows="5" maxlength="3000" class="field"
+      placeholder="Example: Zone 3 won't turn on, and there's a wet spot by the driveway."></textarea>
+  </div>
+
+  <div class="hp" aria-hidden="true">
+    <label for="company_website">Leave this empty</label>
+    <input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="cf-turnstile" data-sitekey={integrations.turnstileSiteKey} data-size="flexible"></div>
+
+  <div id="form-status" role="status" aria-live="polite" tabindex="-1" class="hidden"></div>
+
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button type="submit" class="btn-green text-lg">Send request</button>
+    <p class="text-sm text-muted">Or call <a href={telHref} class="font-bold">{business.phone}</a></p>
+  </div>
+</form>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  const form = document.getElementById("request-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status") as HTMLDivElement | null;
+
+  const show = (ok: boolean, text: string) => {
+    if (!status) return;
+    status.textContent = text;
+    status.className = ok
+      ? "border-l-4 border-green bg-soft-tint p-4 text-navy"
+      : "border-l-4 border-red-700 bg-red-50 p-4 text-red-900";
+    status.focus();
+  };
+
+  // Pre-select a service when linked from a service page (?service=...).
+  const wanted = new URLSearchParams(location.search).get("service");
+  const select = document.getElementById("service") as HTMLSelectElement | null;
+  if (wanted && select && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+      if (res.ok && data.ok) {
+        form.reset();
+        form.querySelectorAll("input, select, textarea, button").forEach((el) => ((el as HTMLInputElement).disabled = true));
+        button.textContent = "Sent";
+        show(true, data.message ?? "Thanks. We got your request.");
+        return;
+      }
+      show(false, data.message ?? "Something went wrong. Please call us instead.");
+    } catch {
+      show(false, "That didn't go through. Check your connection, or give us a call.");
+    }
+    (window as any).turnstile?.reset();
+    button.disabled = false;
+    button.textContent = label;
+  });
+</script>

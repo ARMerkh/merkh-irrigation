@@ -1,57 +1,49 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CtaBand from "../components/CtaBand.astro";
-import { serviceArea, services, cityList, business, telHref } from "../config/site";
+import PageIntro from "../components/PageIntro.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import { serviceArea, business, telHref, cityList } from "../config/site";
 import { breadcrumbSchema } from "../lib/schema";
 ---
 
 <BaseLayout
-  title="Service Area"
-  description={`${business.name} serves ${cityList}, ${serviceArea.stateCode} with sprinkler installation, repair, and seasonal service.`}
+  title={`Service Area: ${cityList}`}
+  description={`${business.name} provides irrigation repair and servicing in ${cityList}, ${serviceArea.stateCode}, for homes and commercial properties.`}
   schema={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Service Area", path: "/service-area/" }])]}
 >
-  <section class="bg-primary-light py-12 sm:py-16">
-    <div class="container-page max-w-3xl">
-      <h1 class="text-4xl sm:text-5xl">Where we work</h1>
-      <p class="mt-4 text-lg leading-relaxed">
-        We keep our service area tight so we can show up on time and come back fast if something isn't right.
-        Here's where you'll find our truck most days.
+  <PageIntro
+    label="Service area"
+    title="Where we work"
+    intro={`Homes and commercial properties in ${serviceArea.regionName}. Keeping the area tight means shorter waits and quicker return visits.`}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="grid gap-px border border-line bg-line md:grid-cols-2">
+        {serviceArea.cities.map((c) => (
+          <li class="bg-white p-6 sm:p-8">
+            <h2 class="text-[1.8rem]">Irrigation repair in {c.name}, {serviceArea.stateCode}</h2>
+            <p class="mt-2 text-muted">Including {c.areas}.</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 max-w-2xl text-lg">
+        {serviceArea.outsideNote} <a href={telHref} class="font-bold">{business.phone}</a>
       </p>
     </div>
   </section>
 
-  <section class="container-page py-12">
-    <div class="grid gap-6 md:grid-cols-2">
-      {
-        serviceArea.cities.map((city) => (
-          <div class="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
-            <h2 class="text-2xl">
-              Irrigation services in {city.name}, {serviceArea.stateCode}
-            </h2>
-            <p class="mt-3 text-lg leading-relaxed">{city.note}</p>
-            <p class="mt-3 text-base text-gray-800">
-              {services.map((s) => s.name).join(" · ")}
-            </p>
-          </div>
-        ))
-      }
-    </div>
-    <p class="mt-8 max-w-2xl text-lg">
-      {serviceArea.outsideAreaNote}
-      <a href={telHref} class="font-semibold">{business.phone}</a>
-    </p>
-  </section>
-
-  <section class="bg-accent-light py-12">
-    <div class="container-page max-w-3xl">
-      <h2 class="text-2xl sm:text-3xl">Watering rules change by city and MUD</h2>
-      <p class="mt-3 text-lg leading-relaxed">
-        Depending on where you live, your water comes from a city utility or a municipal utility district (MUD),
-        and each one sets its own watering days and drought stages. When we set up your controller, we program it
-        to your provider's schedule so you don't get a warning letter in July.
+  <section class="section border-y border-line bg-soft-tint">
+    <div class="wrap max-w-3xl">
+      <p class="label">Good to know</p>
+      <h2 class="mt-3 text-[2rem] sm:text-[2.4rem]">Watering rules depend on your water provider</h2>
+      <p class="mt-4 text-lg">
+        Around here your water may come from a city utility or a municipal utility district (MUD), and each one sets
+        its own watering days and drought stages. When we work on your controller, we program it to your provider's
+        schedule.
       </p>
     </div>
   </section>
 
-  <CtaBand />
+  <CtaPanel />
 </BaseLayout>

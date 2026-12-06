@@ -1,0 +1,18 @@
+---
+// Page heading in the style of the guidelines: small label, large Georgia
+// title, one-line subtitle, thin rule underneath.
+interface Props {
+  label: string;
+  title: string;
+  intro?: string;
+}
+const { label, title, intro } = Astro.props;
+---
+<section class="border-b border-line">
+  <div class="wrap pt-12 pb-10 sm:pt-16 sm:pb-12">
+    <p class="label">{label}</p>
+    <h1 class="mt-3 max-w-4xl text-[2.5rem] sm:text-[3.5rem]">{title}</h1>
+    {intro && <p class="mt-4 max-w-2xl text-lg text-muted sm:text-xl">{intro}</p>}
+    <slot />
+  </div>
+</section>

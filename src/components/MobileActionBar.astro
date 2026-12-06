@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import { business, cta, telHref } from "../config/site";
+---
+
+<!-- Always-visible call and request buttons on phones. -->
+<div
+  class="on-navy fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/20 bg-navy p-2 md:hidden"
+  style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));"
+>
+  <a href={telHref} class="btn-soft px-3" aria-label={`Call ${business.phone}`}>
+    <Icon name="phone" class="h-5 w-5" /> Call
+  </a>
+  <a href={cta.primaryHref} class="btn-line-light px-3">{cta.primary}</a>
+</div>

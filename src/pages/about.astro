@@ -1,59 +1,47 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
 import Photo from "../components/Photo.astro";
-import CtaBand from "../components/CtaBand.astro";
+import CtaPanel from "../components/CtaPanel.astro";
 import { about, business, cityList, serviceArea } from "../config/site";
 import { breadcrumbSchema } from "../lib/schema";
 ---
 
 <BaseLayout
-  title={`About ${business.owner}`}
-  description={`Meet ${business.owner}, owner of ${business.name}. ${business.license.label} serving ${cityList}, ${serviceArea.stateCode}.`}
+  title="About"
+  description={`${business.name}: ${business.summary} ${business.license.label} serving ${cityList}, ${serviceArea.stateCode}.`}
   schema={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about/" }])]}
 >
-  <section class="container-page grid gap-10 py-12 sm:py-16 md:grid-cols-[2fr_3fr] md:items-start">
-    <Photo
-      name={about.ownerImage}
-      alt={about.ownerImageAlt}
-      priority
-      sizes="(min-width: 768px) 40vw, 100vw"
-      widths={[400, 640, 1000]}
-      class="aspect-[5/6] w-full rounded-2xl object-cover"
-    />
-    <div>
-      <h1 class="text-4xl sm:text-5xl">{about.headline}</h1>
-      <div class="prose-local mt-6 max-w-prose">
-        {about.story.map((p) => <p>{p}</p>)}
-      </div>
+  <PageIntro label="About" title={about.headline} intro={about.intro} />
 
-      <dl class="mt-8 grid gap-4 sm:grid-cols-2">
-        <div class="rounded-xl border border-black/10 bg-white p-5 shadow-sm">
-          <dt class="text-sm font-semibold uppercase tracking-wide text-gray-700">{business.license.label}</dt>
-          <dd class="mt-1 text-xl font-bold">License #{business.license.number}</dd>
-          <dd class="mt-1 text-sm">
-            <a href={business.license.verifyUrl} rel="noopener">Look it up on the TCEQ website</a>
-          </dd>
-        </div>
-        {
-          business.backflowLicense.number && (
-            <div class="rounded-xl border border-black/10 bg-white p-5 shadow-sm">
-              <dt class="text-sm font-semibold uppercase tracking-wide text-gray-700">{business.backflowLicense.label}</dt>
-              <dd class="mt-1 text-xl font-bold">License #{business.backflowLicense.number}</dd>
+  <section class="section">
+    <div class="wrap grid gap-12 md:grid-cols-[1fr_1.4fr] md:items-start">
+      <Photo name={about.image} alt={about.imageAlt} priority sizes="(min-width: 768px) 40vw, 100vw" widths={[400, 640, 1000]} class="aspect-[5/6] w-full object-cover" />
+      <div>
+        <div class="max-w-prose space-y-4 text-lg">{about.story.map((p) => <p>{p}</p>)}</div>
+        <dl class="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2">
+          <div class="bg-white p-5">
+            <dt class="label">{business.license.label}</dt>
+            <dd class="mt-2 font-serif text-2xl text-navy">#{business.license.number}</dd>
+            <dd class="mt-1 text-sm"><a href={business.license.verifyUrl} rel="noopener">Look it up on the TCEQ site</a></dd>
+          </div>
+          {business.backflowLicense.number && (
+            <div class="bg-white p-5">
+              <dt class="label">{business.backflowLicense.label}</dt>
+              <dd class="mt-2 font-serif text-2xl text-navy">#{business.backflowLicense.number}</dd>
             </div>
-          )
-        }
-        {
-          business.insured && (
-            <div class="rounded-xl border border-black/10 bg-white p-5 shadow-sm">
-              <dt class="text-sm font-semibold uppercase tracking-wide text-gray-700">Insurance</dt>
-              <dd class="mt-1 text-xl font-bold">Fully insured</dd>
-              <dd class="mt-1 text-sm">Certificate available on request.</dd>
+          )}
+          {business.insured && (
+            <div class="bg-white p-5">
+              <dt class="label">Insurance</dt>
+              <dd class="mt-2 font-serif text-2xl text-navy">Fully insured</dd>
+              <dd class="mt-1 text-sm text-muted">Certificate available on request.</dd>
             </div>
-          )
-        }
-      </dl>
+          )}
+        </dl>
+      </div>
     </div>
   </section>
 
-  <CtaBand heading={`Talk to ${business.ownerFirstName}`} />
+  <CtaPanel />
 </BaseLayout>

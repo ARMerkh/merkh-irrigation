@@ -16,7 +16,7 @@
  * otherwise redirects to /thanks/ (no-JavaScript fallback).
  */
 
-import { business, quote } from "../src/config/site";
+import { business, request as requestCopy } from "../src/config/site";
 
 interface Env {
   ASSETS: Fetcher;
@@ -36,6 +36,7 @@ type Lead = {
   phone: string;
   email: string;
   city: string;
+  property: string;
   service: string;
   message: string;
 };
@@ -45,6 +46,7 @@ const LIMITS: Record<keyof Lead, number> = {
   phone: 30,
   email: 200,
   city: 200,
+  property: 50,
   service: 100,
   message: 3000,
 };
@@ -91,7 +93,7 @@ async function handleQuote(request: Request, env: Env): Promise<Response> {
   // Honeypot: real people never see this field. Pretend it worked so bots
   // don't learn anything, but send nothing.
   if (String(form.get(HONEYPOT_FIELD) ?? "").trim() !== "") {
-    return reply(200, true, quote.successMessage);
+    return reply(200, true, requestCopy.success);
   }
 
   const lead = readLead(form);
@@ -116,7 +118,7 @@ async function handleQuote(request: Request, env: Env): Promise<Response> {
     );
   }
 
-  return reply(200, true, quote.successMessage);
+  return reply(200, true, requestCopy.success);
 }
 
 function readLead(form: FormData): Lead {
@@ -132,6 +134,7 @@ function readLead(form: FormData): Lead {
     phone: get("phone"),
     email: get("email"),
     city: get("city"),
+    property: get("property"),
     service: get("service"),
     message: get("message"),
   };
@@ -176,7 +179,7 @@ async function sendLeadEmail(lead: Lead, env: Env, request: Request) {
   const to = env.LEAD_TO_EMAIL || business.email;
   const fromAddress = env.LEAD_FROM_EMAIL || `quotes@${new URL(business.url).hostname}`;
   const fromName = `${business.shortName} Website`;
-  const subject = `New quote request: ${lead.service} (${lead.name}, ${lead.city})`;
+  const subject = `New service request: ${lead.service} (${lead.name}, ${lead.city})`;
   const { text, html } = renderEmail(lead, new URL(request.url).hostname);
   const replyTo = lead.email || undefined;
 
@@ -221,17 +224,18 @@ function renderEmail(lead: Lead, host: string) {
     ["Phone", lead.phone],
     ["Email", lead.email || "(not given)"],
     ["Address / city", lead.city],
+    ["Property type", lead.property || "(not given)"],
     ["Service", lead.service],
     ["Message", lead.message || "(none)"],
   ];
   const text =
-    `New quote request from ${host}\n\n` +
+    `New service request from ${host}\n\n` +
     rows.map(([k, v]) => `${k}: ${v}`).join("\n") +
     `\n\nCall back: ${lead.phone}\n`;
 
   const telDigits = lead.phone.replace(/[^\d+]/g, "");
   const html = `<!doctype html><html><body style="font-family:Arial,sans-serif;color:#1b2a24">
-<h2 style="margin:0 0 12px">New quote request</h2>
+<h2 style="margin:0 0 12px">New service request</h2>
 <table cellpadding="6" style="border-collapse:collapse">
 ${rows
   .map(

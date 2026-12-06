@@ -2,94 +2,140 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Photo from "../components/Photo.astro";
 import ServiceCard from "../components/ServiceCard.astro";
-import CtaBand from "../components/CtaBand.astro";
-import PhoneIcon from "../components/PhoneIcon.astro";
-import { business, home, services, serviceArea, telHref, cityList } from "../config/site";
+import CtaPanel from "../components/CtaPanel.astro";
+import CheckList from "../components/CheckList.astro";
+import Icon from "../components/Icon.astro";
+import { business, home, audiences, services, serviceArea, cta, telHref, cityList } from "../config/site";
 ---
 
 <BaseLayout>
-  <!-- Hero -->
-  <section class="relative isolate overflow-hidden bg-ink text-white">
-    <Photo
-      name={home.heroImage}
-      alt={home.heroImageAlt}
-      priority
-      sizes="100vw"
-      widths={[640, 960, 1280, 1920]}
-      class="absolute inset-0 -z-10 h-full w-full object-cover opacity-45"
-    />
-    <div class="container-page py-16 sm:py-24 lg:py-28">
-      <p class="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
-        Serving {cityList}
-      </p>
-      <h1 class="max-w-3xl text-4xl text-white sm:text-5xl lg:text-6xl">{home.heroHeadline}</h1>
-      <p class="mt-5 max-w-2xl text-lg text-white/90 sm:text-xl">{home.heroSubhead}</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href={telHref} class="btn-call px-7 text-xl">
-          <PhoneIcon class="h-6 w-6" />
-          Call {business.phone}
-        </a>
-        <a href="/quote/" class="btn-outline px-7 text-xl">Get a Free Quote</a>
+  <!-- Hero: the guidelines' sample homepage hero, full width. -->
+  <section class="on-navy bg-navy text-white">
+    <div class="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:py-24">
+      <div>
+        <p class="label text-soft">{cityList}</p>
+        <h1 class="mt-4 text-[2.6rem] text-white sm:text-[3.6rem] lg:text-[4.2rem]">{home.headline}</h1>
+        <p class="mt-5 max-w-xl text-lg text-white/90 sm:text-xl">{home.subhead}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href={cta.primaryHref} class="btn-soft text-lg">{cta.primary}</a>
+          <a href={telHref} class="btn-line-light text-lg"><Icon name="phone" class="h-5 w-5" /> {business.phone}</a>
+        </div>
       </div>
-      <ul class="mt-8 flex flex-col gap-2 text-base text-white/90 sm:flex-row sm:gap-6">
+      <div class="border-t border-white/20 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+        <CheckList
+          class="text-white/90 [&_svg]:text-soft"
+          items={[
+            `${business.license.label}, license #${business.license.number}`,
+            "Homes and commercial properties",
+            "Price agreed before any work starts",
+            `Serving ${serviceArea.regionName}: ${cityList}`,
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems customers recognize -->
+  <section class="section" aria-labelledby="fix-heading">
+    <div class="wrap">
+      <p class="label">Repairs</p>
+      <h2 id="fix-heading" class="mt-3 text-[2.2rem] sm:text-[2.8rem]">{home.problemsHeading}</h2>
+      <p class="mt-3 max-w-2xl text-lg text-muted">{home.problemsIntro}</p>
+      <ul class="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {
-          home.trustPoints.map((point) => (
-            <li class="flex items-center gap-2">
-              <svg class="h-5 w-5 flex-none text-cta" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z" clip-rule="evenodd" /></svg>
-              {point}
+          home.problems.map((p) => (
+            <li class="bg-white p-6">
+              <h3 class="text-[1.35rem]">{p.title}</h3>
+              <p class="mt-1.5 text-body">{p.text}</p>
             </li>
           ))
         }
       </ul>
+      <a href="/services/sprinkler-repair/" class="mt-6 inline-flex items-center gap-1.5 font-bold">
+        About sprinkler repair <Icon name="arrow" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Customer fit: Home Irrigation and Commercial Irrigation -->
+  <section class="section border-y border-line bg-white" aria-labelledby="who-heading">
+    <div class="wrap">
+      <p class="label">Who we work with</p>
+      <h2 id="who-heading" class="mt-3 text-[2.2rem] sm:text-[2.8rem]">Homes and commercial properties</h2>
+      <div class="mt-10 grid gap-8 md:grid-cols-2">
+        {
+          audiences.map((a) => (
+            <article class="group relative flex flex-col border border-line bg-warm">
+              <Photo
+                name={a.image}
+                alt={a.imageAlt}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                widths={[480, 720, 960]}
+                class="aspect-[16/10] w-full object-cover"
+              />
+              <div class="flex flex-1 flex-col p-6 sm:p-8">
+                <h3 class="text-[1.8rem]">
+                  <a href={`/${a.slug}/`} class="text-navy no-underline after:absolute after:inset-0">{a.name}</a>
+                </h3>
+                <p class="mt-2 flex-1 text-lg">{a.summary}</p>
+                <span class="mt-5 inline-flex items-center gap-1.5 font-bold text-green" aria-hidden="true">
+                  {a.name} <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   <!-- Services -->
-  <section class="container-page py-16" aria-labelledby="services-heading">
-    <div class="max-w-2xl">
-      <h2 id="services-heading" class="text-3xl sm:text-4xl">What we do</h2>
-      <p class="mt-3 text-lg">
-        From a single broken head to a full new system, we handle residential and commercial irrigation start to finish.
-      </p>
-    </div>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((service) => <ServiceCard service={service} />)}
+  <section class="section" aria-labelledby="services-heading">
+    <div class="wrap">
+      <p class="label">Services</p>
+      <h2 id="services-heading" class="mt-3 text-[2.2rem] sm:text-[2.8rem]">Repair and servicing</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((s) => <ServiceCard service={s} />)}
+      </div>
     </div>
   </section>
 
-  <!-- Why us -->
-  <section class="bg-primary-light py-16" aria-labelledby="why-heading">
-    <div class="container-page">
-      <h2 id="why-heading" class="text-3xl sm:text-4xl">Why customers call us back</h2>
-      <div class="mt-10 grid gap-8 md:grid-cols-3">
+  <!-- How it works -->
+  <section class="section border-y border-line bg-soft-tint" aria-labelledby="how-heading">
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2 id="how-heading" class="mt-3 text-[2.2rem] sm:text-[2.8rem]">From your call to a working system</h2>
+      <ol class="mt-10 grid gap-8 md:grid-cols-3">
         {
-          home.whyUs.map((item) => (
-            <div>
-              <h3 class="text-xl">{item.title}</h3>
-              <p class="mt-2 text-lg leading-relaxed">{item.text}</p>
-            </div>
+          home.steps.map((s, i) => (
+            <li class="border-t-2 border-navy pt-5">
+              <span class="font-serif text-4xl text-green" aria-hidden="true">{i + 1}</span>
+              <h3 class="mt-2 text-[1.4rem]">{s.title}</h3>
+              <p class="mt-1.5">{s.text}</p>
+            </li>
           ))
         }
-      </div>
+      </ol>
     </div>
   </section>
 
   <!-- Service area -->
-  <section class="container-page py-16" aria-labelledby="area-heading">
-    <div class="grid gap-10 md:grid-cols-2 md:items-center">
+  <section class="section" aria-labelledby="area-heading">
+    <div class="wrap grid gap-10 md:grid-cols-[1fr_1.2fr] md:items-start">
       <div>
-        <h2 id="area-heading" class="text-3xl sm:text-4xl">Local to {serviceArea.regionName}</h2>
-        <p class="mt-3 text-lg leading-relaxed">
-          We work in {cityList} and the neighborhoods around them. Being close means shorter drive times and
-          quicker help when a valve sticks open on a Saturday.
-        </p>
-        <a href="/service-area/" class="mt-4 inline-block text-lg font-semibold">See every area we cover &rarr;</a>
+        <p class="label">Service area</p>
+        <h2 id="area-heading" class="mt-3 text-[2.2rem] sm:text-[2.8rem]">Based in {serviceArea.regionName}</h2>
+        <p class="mt-4 text-lg">{serviceArea.outsideNote}</p>
+        <a href="/service-area/" class="mt-5 inline-flex items-center gap-1.5 font-bold">
+          Neighborhoods we cover <Icon name="arrow" class="h-4 w-4" />
+        </a>
       </div>
-      <ul class="grid grid-cols-2 gap-3">
+      <ul class="grid grid-cols-2 gap-px border border-line bg-line">
         {
-          serviceArea.cities.map((city) => (
-            <li class="rounded-xl border border-black/10 bg-white p-4 text-center text-lg font-semibold shadow-sm">
-              {city.name}, {serviceArea.stateCode}
+          serviceArea.cities.map((c) => (
+            <li class="bg-white p-5 sm:p-6">
+              <span class="font-serif text-[1.5rem] text-navy">{c.name}</span>
+              <span class="block text-sm text-muted">{serviceArea.stateCode}</span>
             </li>
           ))
         }
@@ -97,5 +143,5 @@ import { business, home, services, serviceArea, telHref, cityList } from "../con
     </div>
   </section>
 
-  <CtaBand />
+  <CtaPanel />
 </BaseLayout>

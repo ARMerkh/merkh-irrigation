@@ -1,108 +1,115 @@
 /**
  * ============================================================================
- *  SITE CONFIG: the only file you need to edit for a new client.
+ *  SITE CONFIG: the one file to edit for a new client.
  * ============================================================================
  *
- *  Everything business-specific lives here: name, phone, service area,
- *  services, copy, colors, and SEO defaults. Layouts and pages read from this
- *  file and contain no business details of their own.
+ *  Every business detail, every line of page copy, the brand palette, and SEO
+ *  defaults live here. Layouts and pages only read from this file.
  *
- *  New client checklist:
- *    1. Fill in every value marked [BRACKETS] or "TODO:" below.
- *    2. Swap the photos in src/assets/photos/ (keep the same file names, or
- *       update the `image` fields below).
- *    3. Replace the logo SVGs in public/logo/, the icons in public/
- *       (favicon.svg, favicon.ico, apple-touch-icon.png, icon-512.png) and
- *       public/og-image.png (1200x630). Keep the original package in brand/.
- *    4. Run `npm run launch-check` to list anything still left as a placeholder.
+ *  New client checklist (full version in README.md):
+ *    1. Fill in everything marked [BRACKETS] or "TODO:".
+ *    2. Drop the client's brand package in brand/ and copy the logo SVGs and
+ *       icons into public/ (see README "Onboarding a new client").
+ *    3. Swap the photos in src/assets/photos/ (same file names, or change the
+ *       `image` fields below).
+ *    4. Run `npm run launch-check` and fix what it lists.
  *
- *  "TODO:" comments mark claims the owner must confirm before launch
- *  (years of experience, warranties, response times, etc.). Do not publish a
- *  claim you can't back up.
+ *  "TODO:" marks a claim the owner has to confirm before launch. Don't
+ *  publish anything that can't be backed up.
+ *
+ *  This file is also imported by the quote-form Worker (worker/index.ts), so
+ *  keep it plain TypeScript with no image or Astro imports. Photos are
+ *  referenced by file name.
  */
 
-// Photos are referenced by file name inside src/assets/photos/. Astro resizes
-// them and serves modern formats (WebP) automatically. To swap a photo, drop a
-// new file in that folder with the same name, or change the name here.
-// This file is also imported by the quote-form Worker, so keep it free of
-// image or other non-TypeScript imports.
-
 // ---------------------------------------------------------------------------
-// Business basics
+// Business
 // ---------------------------------------------------------------------------
 
 export const business = {
-  /** Public business name, as it appears on the Google Business Profile. */
   name: "Merkh Irrigation",
-  /** Short name for tight spots (mobile header, email subjects). */
+  /** Used in tight spots such as email sender names. */
   shortName: "Merkh",
+  /** One line that says what the company does (from the brand guidelines). */
+  summary: "Irrigation repair and servicing for homes and commercial properties.",
   owner: "[Owner Name]",
-  /** Owner's first name, used in friendly copy ("Call Mike directly"). */
   ownerFirstName: "[Owner]",
-  /** Display format. 555 numbers are reserved for fiction, so this can't ring anyone. */
+  /** Display format. 555-01xx numbers are reserved for fiction and never ring. */
   phone: "(281) 555-0100",
   /** E.164 format for tel: links and schema. Must match `phone`. */
   phoneE164: "+12815550100",
-  /** Shown on the site and used as the default destination for quote emails. */
+  /** Public email. Also the default inbox for service requests. */
   email: "info@example.com",
-  /**
-   * Production URL with no trailing slash. Used for canonical URLs, the
-   * sitemap, and Open Graph tags. Set this as soon as the domain is bought.
-   */
+  /** Production URL, no trailing slash. Used for canonical URLs and the sitemap. */
   url: "https://example.com",
   license: {
-    /** e.g. "TCEQ Licensed Irrigator" */
     label: "TCEQ Licensed Irrigator",
     /** Texas irrigator licenses look like "LI0012345". */
     number: "LI[0000000]",
-    /** Public lookup so customers can verify the license. */
     verifyUrl: "https://www.tceq.texas.gov/licensing",
   },
   /**
-   * Backflow testing needs its own TCEQ license (Backflow Prevention Assembly
-   * Tester). Leave `number` empty to hide it.
-   * TODO: confirm the owner (or a sub) holds a BPAT license before offering backflow testing.
+   * Backflow testing needs a separate TCEQ Backflow Prevention Assembly
+   * Tester license. Leave `number` empty to hide it.
+   * TODO: confirm who holds the BPAT license before offering backflow testing.
    */
-  backflowLicense: {
-    label: "TCEQ Backflow Prevention Assembly Tester",
-    number: "",
-  },
-  /** TODO: confirm general liability coverage before claiming "insured". */
+  backflowLicense: { label: "TCEQ Backflow Prevention Assembly Tester", number: "" },
+  /** TODO: confirm liability coverage before showing "Licensed and insured". */
   insured: true,
-  /** TODO: confirm the year the business started. Used for schema only. */
+  /** TODO: confirm the year the business started (used in schema only). */
   foundingYear: 2026,
-  /** Business hours, used on the site and in schema. 24-hour "HH:MM". */
   hours: [
     { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "18:00" },
-    { days: ["Saturday"], opens: "08:00", closes: "14:00" },
+    { days: ["Saturday"], opens: "08:00", closes: "13:00" },
   ],
-  /** Human-readable hours line for the footer. Keep in sync with `hours`. */
-  hoursText: "Mon–Fri 7am–6pm · Sat 8am–2pm",
-  /**
-   * Google Business Profile links. Leave empty to hide.
-   * reviewsUrl: the "Read reviews" link from the profile.
-   * profileUrl: the Maps link to the profile itself (used in schema `sameAs`).
-   */
-  google: {
-    reviewsUrl: "",
-    profileUrl: "",
-  },
-  /** Other profiles (Facebook, Nextdoor, Yelp). Used in schema `sameAs`. */
+  /** Short hours line for the footer. Keep in sync with `hours`. TODO: confirm hours. */
+  hoursText: "Mon–Fri 7 am–6 pm, Sat 8 am–1 pm",
+  /** Google Business Profile. Leave a value empty to hide its link. */
+  google: { reviewsUrl: "", profileUrl: "" },
   socialLinks: [] as { label: string; url: string }[],
   /**
-   * Street address. Most irrigation companies are service-area businesses
-   * and hide their address on Google. Leave `street` empty to keep it off the
-   * site; city/region/postalCode are still used in schema.
+   * Service-area businesses usually hide the street address. Leave `street`
+   * empty to keep it off the site; the rest still goes into schema.
    */
-  address: {
-    street: "",
-    city: "Katy",
-    region: "TX",
-    postalCode: "[77494]",
-    country: "US",
-  },
-  /** Rough center of the service area, for schema `geo`. */
+  address: { street: "", city: "Katy", region: "TX", postalCode: "[77494]", country: "US" },
   geo: { latitude: 29.7858, longitude: -95.8245 },
+};
+
+// ---------------------------------------------------------------------------
+// Brand (from brand/Merkh-Irrigation-Brand-Guidelines.pdf)
+// ---------------------------------------------------------------------------
+
+export const brand = {
+  logo: {
+    /** Full color, for white or Warm White backgrounds. */
+    onLight: "/logo/merkh-logo-primary.svg",
+    /** White and Soft Green, for Field Navy backgrounds. */
+    onDark: "/logo/merkh-logo-reverse.svg",
+    width: 658,
+    height: 271,
+    /** Guidelines: 220px on desktop, at least 180px in the mobile header. */
+    headerWidthDesktop: 220,
+    headerWidthMobile: 180,
+    /** Accessible name for the logo link (guidelines). */
+    homeLinkLabel: "Merkh Irrigation home",
+  },
+  colors: {
+    navy: "#09284A", //   Field Navy: headings, hero, footer
+    green: "#185832", //  Forest Green: labels, links, primary buttons
+    white: "#F6F5EF", //  Warm White: page background
+    soft: "#A9CC9B", //   Soft Green: call-to-action on navy
+    /** Supporting shades derived from the palette (not in the guidelines). */
+    softTint: "#E4EDDD",
+    line: "#D8DCCF",
+    body: "#24323F",
+    muted: "#55606A",
+  },
+  fonts: {
+    /** Guidelines: Georgia for headings. */
+    heading: 'Georgia, "Times New Roman", Times, serif',
+    /** Guidelines: system sans-serif for body text, navigation, and buttons. */
+    body: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -110,182 +117,276 @@ export const business = {
 // ---------------------------------------------------------------------------
 
 export const serviceArea = {
-  /** How the region is described in copy, e.g. "west Houston". */
-  regionName: "the west side of Houston",
-  state: "Texas",
+  regionName: "west Houston",
   stateCode: "TX",
   cities: [
-    {
-      name: "Katy",
-      note: "Cinco Ranch, Cross Creek Ranch, Elyson, Firethorne, Grand Lakes, and older Katy neighborhoods.",
-    },
-    {
-      name: "Cypress",
-      note: "Bridgeland, Towne Lake, Fairfield, Coles Crossing, and the 290 corridor.",
-    },
-    {
-      name: "Fulshear",
-      note: "Fulbrook, Weston Lakes, Jordan Ranch, and the newer builds off FM 1093 and FM 359.",
-    },
-    {
-      name: "Richmond",
-      note: "Aliana, Harvest Green, Long Meadow Farms, Pecan Grove, and the rest of central Fort Bend.",
-    },
+    { name: "Katy", areas: "Cinco Ranch, Cross Creek Ranch, Elyson, Firethorne, Grand Lakes, Old Katy" },
+    { name: "Cypress", areas: "Bridgeland, Towne Lake, Fairfield, Coles Crossing, the 290 corridor" },
+    { name: "Fulshear", areas: "Fulbrook, Weston Lakes, Jordan Ranch, Cross Creek West" },
+    { name: "Richmond", areas: "Aliana, Harvest Green, Long Meadow Farms, Pecan Grove" },
   ],
-  /** Shown under the city list. */
-  outsideAreaNote:
-    "Just outside these areas? Call anyway. If we can't get to you, we'll tell you straight and point you to someone who can.",
+  outsideNote:
+    "Close to one of these but not in it? Call and ask. If it's too far for us, we'll say so.",
 };
 
 // ---------------------------------------------------------------------------
 // Services
 // ---------------------------------------------------------------------------
-// Each service gets a card on /services and its own page at /services/<slug>/.
-// Add, remove, or reorder freely. `slug` must be URL-safe and unique.
+// Repair and servicing lead, per the guidelines. Each service gets a page at
+// /services/<slug>/. `signs` are the problems customers notice themselves.
 
 export type Service = {
   slug: string;
   name: string;
-  /** One-line summary for cards. */
   summary: string;
-  /** Meta description for the service page (aim for 140–160 characters). */
   metaDescription: string;
-  /** Paragraphs for the service page. */
+  signs: string[];
   body: string[];
-  /** "What's included" checklist. */
   includes: string[];
-  /** File name in src/assets/photos/. */
   image: string;
   imageAlt: string;
+  /** Who it's for: shown as a small label. */
+  fit: "Homes" | "Commercial" | "Homes and commercial";
 };
 
 export const services: Service[] = [
   {
-    slug: "sprinkler-installation",
-    name: "Sprinkler Installation",
-    summary:
-      "New systems designed around your yard, your soil, and your water bill, not a one-size-fits-all layout.",
-    metaDescription:
-      "Sprinkler system installation in Katy, Cypress, Fulshear and Richmond by a TCEQ licensed irrigator. Designed for Gulf Coast clay and summer heat.",
-    body: [
-      "A good sprinkler system starts with a walk around your yard. We look at where the sun hits, where water pools after a storm, and which beds need a different setup than the turf. Then we lay out zones so the St. Augustine in full sun isn't sharing a schedule with the shady side of the house.",
-      "Our soil here is mostly heavy clay. It takes water slowly and sheds the rest down the curb. We design for that with matched-precipitation heads and zone run times that let water soak in instead of running off.",
-      "Every install includes a rain/freeze sensor, a permit where your city requires one, and a walkthrough at the end so you know how to run the controller. TODO: confirm which cities in the service area require an irrigation permit and who pulls it.",
-    ],
-    includes: [
-      "On-site design and written quote",
-      "Zones split by sun, shade, turf, and beds",
-      "Rain/freeze sensor on every system",
-      "Backflow preventer installed to code",
-      "Controller setup and a walkthrough when we're done",
-      "TODO: warranty terms on parts and labor",
-    ],
-    image: "sprinkler-installation.jpg",
-    imageAlt: "Pop-up sprinkler heads watering a green lawn in front of a brick house",
-  },
-  {
     slug: "sprinkler-repair",
     name: "Sprinkler Repair",
-    summary:
-      "Broken heads, leaking valves, dead zones, and controllers that won't cooperate. We find the problem and fix it.",
+    summary: "Broken heads, leaks, zones that won't turn on or won't shut off.",
     metaDescription:
-      "Sprinkler repair in Katy, Cypress, Fulshear and Richmond. Broken heads, leaks, dead zones, wiring and valve problems fixed by a licensed irrigator.",
+      "Sprinkler and irrigation repair in Katy, Cypress, Fulshear and Richmond, TX. Broken heads, leaks, valves, wiring and dead zones. Licensed irrigator.",
+    signs: [
+      "A head is broken, tilted, or spraying the street",
+      "One zone won't come on, or won't shut off",
+      "Soggy ground or a puddle that never dries",
+      "Water bill jumped and you don't know why",
+    ],
     body: [
-      "Most repair calls come down to a handful of things: a head that got run over by the mower, a valve that won't shut off, a wire that got cut when someone put in a fence post, or a controller that lost its program after a power outage.",
-      "We troubleshoot the whole system, not just the spot you noticed. If one zone is dead, we check the wiring and the valve before we start digging. You'll get a clear explanation of what's wrong and what it costs before we fix anything.",
-      "Soggy spot in the yard or a water bill that jumped for no reason? That's often a slow leak in a lateral line or a valve that weeps. Those are worth catching early. TODO: confirm whether you offer same-day or next-day repair and say so here if you do.",
+      "Most repairs come down to a few things: a head that got hit by a mower, a valve that sticks, a wire cut by a fence post or a new flower bed, or a line cracked by roots or settling soil.",
+      "We start by running each zone and finding the actual cause. Then we tell you what's wrong and what it costs to fix before we start. If something else is about to fail, we'll point it out, but you decide what gets done.",
     ],
     includes: [
-      "Full system check, not just the obvious problem",
-      "Head, nozzle, and valve replacement",
-      "Leak detection and line repair",
+      "Zone-by-zone check of the whole system",
+      "Head, nozzle, and riser replacement",
+      "Valve repair and replacement",
+      "Leak location and line repair",
       "Wire tracing and repair",
-      "Controller reprogramming",
-      "Upfront price before the work starts",
+      "Price agreed before work starts",
     ],
     image: "sprinkler-repair.jpg",
-    imageAlt: "Close-up of a technician's hands replacing a sprinkler head in the grass",
+    imageAlt: "Technician replacing a broken sprinkler head",
+    fit: "Homes and commercial",
+  },
+  {
+    slug: "seasonal-servicing",
+    name: "Seasonal Servicing",
+    summary: "Spring start-up, summer tune-ups, and freeze prep before a cold snap.",
+    metaDescription:
+      "Seasonal irrigation servicing in Katy, Cypress, Fulshear and Richmond, TX: spring start-up, summer checkups, winterization and freeze protection.",
+    signs: [
+      "Brown patches showing up in summer",
+      "Heads spraying the driveway or the house",
+      "The schedule hasn't changed since you moved in",
+      "A freeze is in the forecast and the backflow is exposed",
+    ],
+    body: [
+      "A system can run for years without anyone looking at it, and that's usually when small problems turn into big water bills. A seasonal visit catches clogged nozzles, misaligned heads, and slow leaks while they're cheap to fix.",
+      "Before a hard freeze we insulate the backflow preventer and exposed pipe, check the freeze sensor, and cut run times back for the cooler months. In spring we turn everything back on and set a summer schedule.",
+    ],
+    includes: [
+      "Run and inspect every zone",
+      "Adjust heads and clean or replace nozzles",
+      "Freeze protection for backflow and exposed pipe",
+      "Seasonal schedule changes on the controller",
+      "Written notes on anything that needs attention",
+      "TODO: maintenance plan pricing for homes and commercial sites, if offered",
+    ],
+    image: "seasonal-checkup.jpg",
+    imageAlt: "Technician adjusting a sprinkler head during a zone check",
+    fit: "Homes and commercial",
+  },
+  {
+    slug: "smart-controllers",
+    name: "Controller Upgrades",
+    summary: "Weather-based controllers you can run from your phone.",
+    metaDescription:
+      "Smart irrigation controller upgrades in Katy, Cypress, Fulshear and Richmond, TX. Weather-based schedules, phone control, watering-day rules set up for you.",
+    signs: [
+      "The controller lost its program after a power outage",
+      "Sprinklers run in the rain",
+      "You can't tell which zone is which",
+      "Your city or MUD changed its watering days",
+    ],
+    body: [
+      "A weather-based controller skips watering when rain is coming and adjusts run times as the season changes. You can check it or run a zone from your phone.",
+      "We install it, connect it to Wi-Fi, label every zone, set run times for each one, and program your water provider's watering days. Commercial sites can manage several controllers from one account.",
+      "TODO: check whether local utilities currently offer smart controller rebates and mention them here.",
+    ],
+    includes: [
+      "Controller supply and installation",
+      "Wi-Fi and app setup",
+      "Zone labeling and run times",
+      "Watering-day restrictions programmed in",
+    ],
+    image: "smart-controller.jpg",
+    imageAlt: "Irrigation controller mounted on a garage wall",
+    fit: "Homes and commercial",
   },
   {
     slug: "drip-irrigation",
     name: "Drip Irrigation",
-    summary:
-      "Water that goes straight to the roots of your beds, shrubs, and trees, with less waste and fewer weeds.",
+    summary: "Low-flow watering for beds, shrubs, and trees.",
     metaDescription:
-      "Drip irrigation for flower beds, shrubs, trees and gardens in Katy, Cypress, Fulshear and Richmond. Less water waste, healthier plants.",
+      "Drip irrigation repair and installation in Katy, Cypress, Fulshear and Richmond, TX. Spray-to-drip conversions for beds, shrubs and trees.",
+    signs: [
+      "Shrubs dying while the lawn looks fine",
+      "Spray heads soaking the siding or foundation",
+      "Mulch washing out of the beds",
+      "Drip line that's chewed, kinked, or popped loose",
+    ],
     body: [
-      "Spray heads are made for grass. Flower beds, foundation shrubs, and vegetable gardens do better with drip: low-flow emitters or tubing that put water right at the roots. Less water hits the sidewalk, less evaporates in August, and fewer weeds sprout between plants.",
-      "We can convert existing spray zones to drip or add new drip zones to your system. Drip also keeps water off your foundation and siding when it's set up right.",
+      "Spray heads are made for grass. Beds, foundation plantings, and trees do better with drip, which puts water at the roots instead of on the sidewalk and the siding.",
+      "We repair existing drip zones, convert spray zones to drip, and add drip to new beds.",
     ],
     includes: [
+      "Drip line repair",
       "Spray-to-drip zone conversions",
-      "New drip zones for beds, trees, and gardens",
       "Pressure regulation and filtration",
-      "Emitter layout matched to each plant",
+      "Emitter layout matched to the plants",
     ],
     image: "drip-irrigation.jpg",
-    imageAlt: "Drip irrigation tubing running along the base of plants in a mulched garden bed",
-  },
-  {
-    slug: "smart-controllers",
-    name: "Smart Controller Installs",
-    summary:
-      "Wi-Fi controllers that adjust for weather and let you run your sprinklers from your phone.",
-    metaDescription:
-      "Smart sprinkler controller installation in Katy, Cypress, Fulshear and Richmond. Weather-based scheduling and phone control. Ask about utility rebates.",
-    body: [
-      "A smart controller checks the local forecast and skips watering when rain is coming. It can also adjust run times as the weather heats up or cools down, so you're not watering in December like it's July.",
-      "We'll install it, connect it to your Wi-Fi, set up every zone with the right run times, and show you the app. If your city or water district has watering-day restrictions, we'll program those in.",
-      "Some water utilities in the area offer rebates on smart controllers. TODO: list current rebate programs (e.g. from your city or MUD) and confirm they're still running.",
-    ],
-    includes: [
-      "Controller supply and install",
-      "Wi-Fi and app setup",
-      "Zone-by-zone scheduling",
-      "Watering restriction schedules programmed in",
-    ],
-    image: "smart-controller.jpg",
-    imageAlt: "Smart irrigation controller mounted on a garage wall next to a phone showing its app",
-  },
-  {
-    slug: "seasonal-checkups",
-    name: "Winterization & Seasonal Checkups",
-    summary:
-      "Spring start-up, a summer tune-up, and freeze prep before the cold snaps hit.",
-    metaDescription:
-      "Sprinkler winterization, freeze protection and seasonal checkups in Katy, Cypress, Fulshear and Richmond. Catch leaks and protect your backflow preventer.",
-    body: [
-      "We don't get long winters, but we get hard freezes, and an exposed backflow preventer can crack in one night. A fall visit covers insulating above-ground pipes and the backflow device, setting the rain/freeze sensor, and cutting run times for the cooler months.",
-      "In spring we turn everything back on, walk each zone, fix heads that got knocked out of line, and set a summer schedule. A mid-summer checkup catches the leaks and clogged nozzles that cause brown patches when it's 100 degrees out.",
-    ],
-    includes: [
-      "Zone-by-zone inspection",
-      "Head adjustment and nozzle cleaning",
-      "Freeze protection for backflow and exposed pipe",
-      "Seasonal schedule changes",
-      "TODO: maintenance plan pricing, if offered",
-    ],
-    image: "seasonal-checkup.jpg",
-    imageAlt: "Insulated cover wrapped around a backflow preventer next to a house",
+    imageAlt: "Drip line running through a mulched landscape bed",
+    fit: "Homes and commercial",
   },
   {
     slug: "backflow-testing",
     name: "Backflow Testing",
-    summary:
-      "Testing that keeps irrigation water out of your drinking water, with the paperwork filed for you.",
+    summary: "Testing and repair, with results sent to your water provider.",
     metaDescription:
-      "Backflow prevention assembly testing in Katy, Cypress, Fulshear and Richmond. Tests done and results filed with your water utility.",
+      "Backflow prevention assembly testing and repair in Katy, Cypress, Fulshear and Richmond, TX. Results filed with your water provider.",
+    signs: [
+      "Your water provider sent a testing notice",
+      "The backflow device is leaking or dripping",
+      "It cracked in a freeze",
+      "You're selling or buying a property",
+    ],
     body: [
-      "Your sprinkler system has a backflow preventer that stops yard water from getting pulled back into the drinking water supply. Many cities and MUDs around Houston require it to be tested when it's installed and on a regular schedule after that.",
-      "We test the device, make repairs if it fails, and send the results to your water provider so you don't get a letter about it. TODO: confirm the testing schedule your local utilities require and who files the report.",
+      "The backflow preventer keeps irrigation water from being pulled back into the drinking water supply. Many water providers around Houston require it to be tested when it's installed and on a regular schedule after that.",
+      "We test the assembly, repair or replace it if it fails, and send the results to your water provider. TODO: confirm testing schedules for local providers and who files the report.",
     ],
     includes: [
       "Backflow assembly test",
       "Repair or replacement if it fails",
-      "Test report filed with your water utility",
+      "Report sent to your water provider",
     ],
     image: "backflow-testing.jpg",
-    imageAlt: "Brass backflow prevention assembly with test gauges attached",
+    imageAlt: "Test gauges connected to a backflow prevention assembly",
+    fit: "Homes and commercial",
+  },
+  {
+    slug: "new-zones-and-installs",
+    name: "New Zones and Installs",
+    summary: "Extending a system for new beds, or a new system done right.",
+    metaDescription:
+      "Irrigation installation and new zones in Katy, Cypress, Fulshear and Richmond, TX. Designed for Gulf Coast clay soil by a licensed irrigator.",
+    signs: [
+      "New landscaping that the current system doesn't reach",
+      "A pool, patio, or addition cut through existing zones",
+      "An old system that costs more to patch than to replace",
+    ],
+    body: [
+      "Most of our work is repair and servicing, but when a yard changes, the system has to change with it. We add zones for new beds, reroute around pools and patios, and install complete systems when that makes more sense than patching an old one.",
+      "Every new system gets a rain/freeze sensor and backflow protection to state code, and we split zones by sun, shade, turf, and beds. TODO: confirm which cities in the area require an irrigation permit and who pulls it.",
+    ],
+    includes: [
+      "On-site layout and written quote",
+      "Zones split by sun, shade, turf, and beds",
+      "Rain/freeze sensor and backflow protection",
+      "Walkthrough of the controller when we finish",
+      "TODO: warranty terms on parts and labor",
+    ],
+    image: "sprinkler-installation.jpg",
+    imageAlt: "New irrigation line and heads being installed",
+    fit: "Homes and commercial",
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Customer types ("Home Irrigation" and "Commercial Irrigation" pages)
+// ---------------------------------------------------------------------------
+
+export type Audience = {
+  slug: string;
+  name: string;
+  /** One-line description for cards. */
+  summary: string;
+  metaDescription: string;
+  intro: string[];
+  /** Problems this customer recognizes. */
+  problems: string[];
+  /** How we work with this type of customer. */
+  approach: { title: string; text: string }[];
+  /** Service slugs to feature on the page. */
+  serviceSlugs: string[];
+  image: string;
+  imageAlt: string;
+};
+
+export const audiences: Audience[] = [
+  {
+    slug: "home-irrigation",
+    name: "Home Irrigation",
+    summary: "Repairs, tune-ups, and controller help for houses and small properties.",
+    metaDescription:
+      "Home sprinkler repair and servicing in Katy, Cypress, Fulshear and Richmond, TX. Broken heads, leaks, controllers and seasonal checkups.",
+    intro: [
+      "Most homeowners call us because something obvious is wrong: a geyser where a head used to be, a zone that's gone quiet, or a corner of the yard turning brown while the rest stays green.",
+      "We find the cause, explain it in plain terms, and give you a price before we fix it.",
+    ],
+    problems: [
+      "Broken or buried heads",
+      "Zones that won't turn on or won't shut off",
+      "Dry spots and brown patches",
+      "Puddles, soggy ground, or a high water bill",
+      "A controller you can't figure out",
+      "Freeze damage to the backflow preventer",
+    ],
+    approach: [
+      { title: "You know the price first", text: "We explain what's wrong and what it costs before any work starts." },
+      { title: "We check the whole system", text: "Not just the spot you noticed. You get a short list of anything else worth knowing." },
+      { title: "We set it up to run right", text: "Run times by zone and your water provider's watering days programmed in." },
+    ],
+    serviceSlugs: ["sprinkler-repair", "seasonal-servicing", "smart-controllers", "drip-irrigation"],
+    image: "home-irrigation.jpg",
+    imageAlt: "Sprinklers watering the front lawn of a house",
+  },
+  {
+    slug: "commercial-irrigation",
+    name: "Commercial Irrigation",
+    summary: "Repair and scheduled servicing for HOAs, offices, retail, and churches.",
+    metaDescription:
+      "Commercial irrigation repair and maintenance in Katy, Cypress, Fulshear and Richmond, TX for HOAs, office parks, retail centers and churches.",
+    intro: [
+      "On a commercial property, an irrigation problem usually shows up as a complaint: dead turf at the entrance, water running across a parking lot, or a utility bill nobody expected.",
+      "We handle repairs and scheduled servicing for property managers, HOAs, and business owners, and we keep you informed with clear notes on what we found and what we did. TODO: confirm the size of commercial job the business can take on.",
+    ],
+    problems: [
+      "Dead or patchy turf at entrances and common areas",
+      "Water running onto sidewalks and parking lots",
+      "Broken heads from mowers and traffic",
+      "Controllers nobody on site knows how to run",
+      "Backflow testing notices from the water provider",
+      "Water bills that don't match the season",
+    ],
+    approach: [
+      { title: "Scheduled servicing", text: "Regular inspections so problems get caught before tenants or residents notice." },
+      { title: "Written notes after each visit", text: "What we checked, what we fixed, and what needs approval." }, // TODO: confirm reporting format.
+      { title: "One point of contact", text: "Call or email the same person who knows your site." },
+    ],
+    serviceSlugs: ["sprinkler-repair", "seasonal-servicing", "backflow-testing", "smart-controllers"],
+    image: "commercial-irrigation.jpg",
+    imageAlt: "Irrigated landscaping at the entrance of a commercial property",
   },
 ];
 
@@ -293,132 +394,78 @@ export const services: Service[] = [
 // Page copy
 // ---------------------------------------------------------------------------
 
+export const cta = {
+  /** Primary action label, from the guidelines' sample hero. */
+  primary: "Request Service",
+  primaryHref: "/request-service/",
+};
+
 export const home = {
-  heroHeadline: "Irrigation repair and servicing",
-  heroSubhead:
-    "Sprinkler and irrigation system service for homeowners and commercial properties in Katy, Cypress, Fulshear, and Richmond.",
-  heroImage: "hero.jpg",
-  heroImageAlt: "Healthy green lawn being watered by sprinklers in the early morning",
-  /** Short trust points under the hero. */
-  trustPoints: [
-    "TCEQ licensed irrigator",
-    "Upfront pricing before work starts",
-    "Owner on every job", // TODO: confirm the owner is on every job; soften if crews will work without him.
+  /** Guidelines' sample homepage hero. */
+  headline: "Irrigation repair and servicing",
+  subhead: "Sprinkler and irrigation system service for homeowners and commercial properties.",
+  problemsHeading: "What we fix",
+  problemsIntro: "If you've noticed one of these, it's worth a call.",
+  problems: [
+    { title: "Broken heads", text: "Snapped, tilted, buried, or spraying the street." },
+    { title: "Leaks", text: "Soggy spots, puddles, or a water bill that jumped." },
+    { title: "Dead zones", text: "A zone that won't come on, or won't shut off." },
+    { title: "Dry patches", text: "Brown spots while the rest of the yard is green." },
+    { title: "Controller trouble", text: "Lost programs, wrong days, or no idea which zone is which." },
+    { title: "Freeze damage", text: "A cracked backflow preventer or split pipe after a cold snap." },
   ],
-  /** "Why us" section. Keep it specific and true. */
-  whyUs: [
-    {
-      title: "You talk to the owner",
-      text: "When you call, you get the person who'll actually be in your yard, not a call center.",
-    },
-    {
-      title: "We explain before we dig",
-      text: "You'll know what's wrong, what it costs, and what your options are before any work starts.",
-    },
-    {
-      title: "Built for Gulf Coast yards",
-      text: "Clay soil, 100-degree summers, surprise freezes, and watering restrictions. We design and service systems for the way things actually are here.",
-    },
+  steps: [
+    { title: "Tell us what's going on", text: "Call, or send a service request with a few details." },
+    { title: "We find the cause", text: "We run the system and track down the actual problem." },
+    { title: "You approve the price", text: "Nothing gets fixed until you've agreed to the cost." },
   ],
 };
 
 export const about = {
-  headline: "A local irrigation company that picks up the phone",
-  /** Owner story. Write it in plain first person or third person. */
+  headline: "About Merkh Irrigation",
+  intro: "A local irrigation company focused on repair and servicing.",
   story: [
-    "[Owner Name] started Merkh Irrigation after [TODO: X years] working on sprinkler systems around the west side of Houston. TODO: replace with the owner's real background: where he learned the trade, how long he's done it, and why he went out on his own.",
-    "We work on homes and commercial properties alike. The idea is simple: show up when we say we will, explain the problem in plain English, charge a fair price, and do work that holds up. Most of our business comes from neighbors telling neighbors, and we'd like to keep it that way.",
-    "We're licensed by the Texas Commission on Environmental Quality (TCEQ), which means every system we install or repair meets state irrigation rules, including backflow protection and rain/freeze sensors.",
+    "TODO: replace with the owner's real story. Where he learned the trade, how many years he's worked on irrigation systems, and why he started Merkh Irrigation.",
+    "We work on homes and commercial properties across Katy, Cypress, Fulshear, and Richmond. The way we work is simple: show up when we say we will, explain the problem in everyday terms, agree on the price first, and do repairs that hold up.",
+    "We're licensed by the Texas Commission on Environmental Quality (TCEQ), so the work meets state irrigation rules, including backflow protection and rain/freeze sensors on new systems.",
   ],
-  ownerImage: "owner.jpg",
-  ownerImageAlt: "[Owner Name], owner of Merkh Irrigation, standing in a customer's front yard",
+  image: "owner.jpg",
+  imageAlt: "[Owner Name], owner of Merkh Irrigation",
 };
 
-export const quote = {
-  headline: "Get a free quote",
+export const request = {
+  headline: "Request service",
   intro:
-    "Tell us what's going on and we'll get back to you within one business day. TODO: confirm the response time you can actually keep. If it's urgent, like a valve stuck on or water pouring out, just call.",
-  successMessage:
-    "Thanks! We got your request and will get back to you within one business day. TODO: match the response time above.",
+    "Tell us what's going on and we'll get back to you within one business day with next steps. TODO: confirm the response time you can keep. For water running that won't stop, call.",
+  success:
+    "Thanks. We got your request and will be in touch within one business day. TODO: match the response time above.",
+  /** Options for "Property type" on the form. */
+  propertyTypes: ["Home", "Commercial property", "HOA or common area"],
 };
 
 // ---------------------------------------------------------------------------
-// Brand
-// ---------------------------------------------------------------------------
-// Colors are injected as CSS variables, so changing them here re-themes the
-// whole site. Keep text-on-color contrast at 4.5:1 or better (check at
-// https://webaim.org/resources/contrastchecker/).
-
-export const brand = {
-  /**
-   * Logo files in public/logo/. Use the supplied artwork as-is.
-   * `light` sits on light backgrounds (header); `dark` on navy (footer).
-   * Width and height are the SVG's intrinsic size, used to reserve space.
-   */
-  logo: {
-    light: "/logo/merkh-logo-primary.svg",
-    dark: "/logo/merkh-logo-reverse.svg",
-    width: 658,
-    height: 271,
-    /** Accessible name for the logo link in the header. */
-    homeLinkLabel: "Merkh Irrigation home",
-  },
-  /** Merkh brand palette: Field Navy, Forest Green, Warm White, Soft Green. */
-  colors: {
-    /** Main brand color: buttons, links, accents. White text sits on it. */
-    primary: "#185832", // Forest Green
-    /** Darker shade for hover states. */
-    primaryDark: "#0f3d22",
-    /** Light tint for section backgrounds. */
-    primaryLight: "#e9f1e5",
-    /** Secondary color for bands. White text sits on it. */
-    accent: "#09284A", // Field Navy
-    accentLight: "#e7ecf2",
-    /** Call-to-action color for the click-to-call button. Dark text sits on it. */
-    cta: "#A9CC9B", // Soft Green
-    ctaDark: "#93bb83",
-    /** Body text, footer, and dark surfaces. */
-    ink: "#09284A", // Field Navy
-    /** Page background. */
-    paper: "#F6F5EF", // Warm White
-  },
-  /** Brand type: Georgia headings, system sans-serif for everything else. */
-  fonts: {
-    heading: 'Georgia, "Times New Roman", serif',
-    body: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  },
-  /** Used for the browser UI color on mobile. */
-  themeColor: "#09284A",
-};
-
-// ---------------------------------------------------------------------------
-// SEO, integrations
+// SEO and integrations
 // ---------------------------------------------------------------------------
 
 export const seo = {
-  /** Appended to page titles: "Sprinkler Repair | <titleSuffix>". */
-  titleSuffix: "Merkh Irrigation · Katy, TX",
+  titleSuffix: "Merkh Irrigation",
+  defaultTitle: "Merkh Irrigation | Irrigation Repair & Servicing in Katy, TX",
   defaultDescription:
-    "Irrigation repair and servicing for homes and commercial properties in Katy, Cypress, Fulshear, and Richmond, TX. TCEQ licensed irrigator. Free quotes.",
-  /** schema.org type. HomeAndConstructionBusiness fits most trades. */
+    "Irrigation repair and servicing for homes and commercial properties in Katy, Cypress, Fulshear, and Richmond, TX. TCEQ licensed irrigator.",
   schemaType: "HomeAndConstructionBusiness",
-  /** Default social share image in public/ (1200x630). */
+  /** 1200x630 share image in public/ (from the brand package). */
   ogImage: "/og-image.png",
   locale: "en_US",
 };
 
 export const integrations = {
   /**
-   * Cloudflare Turnstile site key (public, safe to commit). The matching
-   * secret goes in `wrangler secret put TURNSTILE_SECRET_KEY`.
-   * The default is Cloudflare's always-pass TEST key: replace before launch.
+   * Cloudflare Turnstile site key (public). The default is Cloudflare's
+   * always-pass TEST key: replace it before launch. The secret goes in
+   * `npx wrangler secret put TURNSTILE_SECRET_KEY`.
    */
   turnstileSiteKey: "1x00000000000000000000AA",
-  /**
-   * Cloudflare Web Analytics token (optional). Leave empty for no analytics.
-   * If the site is proxied through Cloudflare you can instead turn on Web
-   * Analytics in the dashboard and leave this empty.
-   */
+  /** Cloudflare Web Analytics token. Leave empty for no analytics. */
   cloudflareAnalyticsToken: "",
 };
 
@@ -428,11 +475,15 @@ export const integrations = {
 
 export const telHref = `tel:${business.phoneE164}`;
 export const cityNames = serviceArea.cities.map((c) => c.name);
-/** "Katy, Cypress, Fulshear, and Richmond" */
 export const cityList =
   cityNames.length <= 2
     ? cityNames.join(" and ")
     : `${cityNames.slice(0, -1).join(", ")}, and ${cityNames[cityNames.length - 1]}`;
+export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug)!;
 
-const site = { business, serviceArea, services, home, about, quote, brand, seo, integrations };
-export default site;
+export const nav = [
+  ...audiences.map((a) => ({ href: `/${a.slug}/`, label: a.name })),
+  { href: "/services/", label: "Services" },
+  { href: "/service-area/", label: "Service Area" },
+  { href: "/about/", label: "About" },
+];

@@ -1,16 +1,16 @@
 # Merkh Irrigation website (local trades template)
 
-A fast static website for a local service business, built to turn Google Maps visitors into phone calls and quote requests. This copy is set up for **Merkh Irrigation**, serving Katy, Cypress, Fulshear, and Richmond, TX, and doubles as a reusable template for other local trades.
+A fast static website for a local service business, built to turn Google Maps visitors into phone calls and service requests. This copy is set up for **Merkh Irrigation**, serving Katy, Cypress, Fulshear, and Richmond, TX, and doubles as a reusable template for other local trades.
 
-The Merkh brand package (guidelines PDF, logo SVG/PNG files, icons, share image) is kept as delivered in [`brand/`](brand/). The site uses copies of those files in `public/`.
+The design follows the Merkh brand guidelines ("Field Line" identity): Warm White pages, Field Navy headings and hero, Forest Green labels, Soft Green call-to-action on navy, square-cornered buttons, Georgia headings with system sans-serif body text. The brand package (guidelines PDF, logo SVG/PNG files, icons, share image) is kept exactly as delivered in [`brand/`](brand/), and the site serves copies of those files from `public/`.
 
 All business details live in **one file**, [`src/config/site.ts`](src/config/site.ts). A new client means editing that file and swapping the photos. No layout changes needed.
 
-- **Astro** (static output) + **Tailwind CSS v4**. No client framework; the only JavaScript is the quote form enhancement and Turnstile.
+- **Astro** (static output) + **Tailwind CSS v4**. No client framework; the only JavaScript is the service request form enhancement and Turnstile.
 - **Cloudflare Workers with static assets** for hosting. Pages are plain files served from Cloudflare's CDN. A small Worker handles only `/api/*`.
-- **Quote form** at `/api/quote`: honeypot + Cloudflare Turnstile, then emails the lead through Cloudflare Email Sending (or Resend).
+- **Service request form** on `/request-service/`, posting to `/api/quote`: honeypot + Cloudflare Turnstile, then emails the lead through Cloudflare Email Sending (or Resend).
 - **Local SEO** built in: unique titles and descriptions, `HomeAndConstructionBusiness` JSON-LD with services and area served, per-service pages, `sitemap-index.xml`, `robots.txt`, Open Graph tags.
-- Lighthouse locally: 100 on Performance, Accessibility, and SEO on every page tested; Best Practices 100 (96 on `/quote/` in a sandbox where Turnstile couldn't load).
+- Lighthouse locally: 100 on Performance, Accessibility, and SEO on every page tested; Best Practices 100 (96 on `/request-service/` in a sandbox where Turnstile couldn't load).
 
 ---
 
@@ -30,12 +30,13 @@ All business details live in **one file**, [`src/config/site.ts`](src/config/sit
 ## Project layout
 
 ```
-src/config/site.ts      ← ALL business info, copy, colors, SEO defaults
+src/config/site.ts      ← ALL business info, page copy, brand palette/fonts/logo, SEO defaults
 src/assets/photos/      ← Photos, referenced by file name from site.ts
 brand/                  ← Original brand package as delivered (guidelines PDF, logos, icons)
 public/                 ← Copies the site serves: logo/*.svg, favicon.svg/.ico, apple-touch-icon.png, icon-512.png, og-image.png
-src/pages/              ← Home, services (+ one page per service), service area, about, quote, thanks, 404, robots.txt
-src/components/         ← Header, footer, sticky mobile call bar, quote form, cards
+src/pages/              ← Home; Home Irrigation and Commercial Irrigation ([audience].astro); services (+ one page each);
+                          service area; about; request-service; thanks; 404; robots.txt
+src/components/         ← Header, footer, mobile call bar, request form, page intro, CTA panel, cards
 src/layouts/            ← Base HTML: meta tags, Open Graph, JSON-LD, brand colors
 src/lib/schema.ts       ← JSON-LD builders
 worker/index.ts         ← /api/quote handler (Turnstile, honeypot, email)
@@ -52,7 +53,7 @@ npm install
 npm run dev            # Astro dev server at http://localhost:4321 (pages only)
 ```
 
-`npm run dev` is the quickest way to work on pages and copy. It doesn't run the Worker, so the quote form won't submit there.
+`npm run dev` is the quickest way to work on pages and copy. It doesn't run the Worker, so the request form won't submit there.
 
 To run the whole thing the way Cloudflare will (static files + `/api/quote`):
 
@@ -114,7 +115,7 @@ Non-secret settings are `vars` in `wrangler.jsonc`:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `LEAD_TO_EMAIL` | `business.email` from `site.ts` | Where quote requests are delivered |
+| `LEAD_TO_EMAIL` | `business.email` from `site.ts` | Where service requests are delivered |
 | `LEAD_FROM_EMAIL` | `quotes@<domain from business.url>` | Sender address. Must be on a domain verified with your email provider |
 
 ## Turnstile setup
@@ -177,11 +178,12 @@ With the test secret in `.dev.vars`, Turnstile accepts the dummy token and the s
    - `business`: name, owner, phone (both formats), email, domain, license numbers, hours, Google Business Profile links, address (leave `street` empty for a service-area business).
    - `serviceArea`: cities and a one-line neighborhood note for each.
    - `services`: add, remove, or rewrite. Each one gets a card and its own page at `/services/<slug>/` automatically.
-   - `home`, `about`, `quote`: headline, trust points, owner story, form intro.
-   - `brand`: logo paths, palette, and fonts. Keep white text on `primary`/`accent` and dark text on `cta` at 4.5:1 contrast or better.
+   - `audiences`: the Home Irrigation and Commercial Irrigation pages (problems, approach, featured services). Add or remove customer types here.
+   - `home`, `about`, `request`, `cta`: hero, problem list, steps, owner story, form intro, and the main button label.
+   - `brand`: logo paths and header widths, palette (`navy`, `green`, `white`, `soft` plus derived shades), and fonts. Keep text-on-color contrast at 4.5:1 or better.
    - `seo`: title suffix (include the main city), default description.
    - `integrations`: Turnstile site key, optional Web Analytics token.
-3. **Swap photos** in `src/assets/photos/`. Keep the same file names, or change the `image` fields in `site.ts`. Use real job photos, roughly 1600px wide for the hero and 1200px for services. Astro resizes them and serves AVIF/WebP automatically. Update the `imageAlt` text to describe the new photo.
+3. **Swap photos** in `src/assets/photos/`. Keep the same file names, or change the `image` fields in `site.ts`. The guidelines call for close-ups of sprinklers, valves, controllers, and hands-on service; real site or crew photos when available. Aim for at least 1200px wide. Astro resizes them and serves AVIF/WebP automatically. Update the `imageAlt` text to describe the new photo.
 4. **Replace brand assets.** Put the client's package in `brand/`, then copy the light and dark logo SVGs into `public/logo/` (update `brand.logo` in `site.ts` if the names or proportions differ), and replace `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (180×180), `icon-512.png`, and `og-image.png` (1200×630, shown when the link is shared). Set `brand.colors` and `brand.fonts` from the client's guidelines.
 5. **Change the Worker name** in `wrangler.jsonc` (`"name"`).
 6. **Run `npm run launch-check`** and fix everything it lists.

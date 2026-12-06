@@ -1,0 +1,62 @@
+---
+import { brand, business, audiences, services, serviceArea, telHref, cta } from "../config/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="on-navy bg-navy text-white/85">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+    <div>
+      <img
+        src={brand.logo.onDark}
+        alt={business.name}
+        width={brand.logo.width}
+        height={brand.logo.height}
+        loading="lazy"
+        class="h-auto w-[200px]"
+      />
+      <p class="mt-5 max-w-xs">{business.summary}</p>
+      <p class="mt-5 text-sm">
+        {business.license.label}<br />License #{business.license.number}
+        {business.backflowLicense.number && (
+          <><br />{business.backflowLicense.label} #{business.backflowLicense.number}</>
+        )}
+        {business.insured && <><br />Licensed and insured</>}
+      </p>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-xs font-bold tracking-[0.14em] text-soft uppercase">Contact</h2>
+      <ul class="mt-4 space-y-2">
+        <li><a href={telHref} class="text-xl font-bold text-white no-underline hover:underline">{business.phone}</a></li>
+        <li><a href={`mailto:${business.email}`} class="text-white">{business.email}</a></li>
+        <li>{business.hoursText}</li>
+        <li class="pt-2"><a href={cta.primaryHref} class="text-white">{cta.primary}</a></li>
+        {business.google.reviewsUrl && (
+          <li><a href={business.google.reviewsUrl} class="text-white" rel="noopener">Read our Google reviews</a></li>
+        )}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-xs font-bold tracking-[0.14em] text-soft uppercase">Services</h2>
+      <ul class="mt-4 space-y-2">
+        {audiences.map((a) => <li><a href={`/${a.slug}/`} class="text-white">{a.name}</a></li>)}
+        {services.map((s) => <li><a href={`/services/${s.slug}/`} class="text-white/85">{s.name}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-sans text-xs font-bold tracking-[0.14em] text-soft uppercase">Service area</h2>
+      <ul class="mt-4 space-y-2">
+        {serviceArea.cities.map((c) => <li>{c.name}, {serviceArea.stateCode}</li>)}
+      </ul>
+      <a href="/service-area/" class="mt-4 inline-block text-white">Full service area</a>
+    </div>
+  </div>
+  <div class="border-t border-white/15">
+    <div class="wrap flex flex-col gap-2 py-5 text-sm text-white/70 sm:flex-row sm:justify-between">
+      <p>&copy; {year} {business.name}</p>
+      <a href={business.license.verifyUrl} class="text-white/70" rel="noopener">Verify a TCEQ license</a>
+    </div>
+  </div>
+</footer>

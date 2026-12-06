@@ -1,0 +1,77 @@
+---
+import Icon from "./Icon.astro";
+import { brand, business, cta, nav, telHref } from "../config/site";
+
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href || path.startsWith(href) ? "page" : undefined);
+const { logo } = brand;
+---
+
+<!-- Field Navy rule across the top, as on every page of the guidelines. -->
+<div class="h-1.5 bg-navy" aria-hidden="true"></div>
+<header class="relative z-40 border-b border-line bg-white lg:sticky lg:top-0">
+  <div class="wrap flex items-center justify-between gap-6 py-3">
+    <a href="/" aria-label={logo.homeLinkLabel} class="block flex-none py-1.5">
+      <img
+        src={logo.onLight}
+        alt=""
+        width={logo.width}
+        height={logo.height}
+        style={`--w-m:${logo.headerWidthMobile}px;--w-d:${logo.headerWidthDesktop}px`}
+        class="h-auto w-(--w-m) lg:w-(--w-d)"
+      />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-6 text-[0.95rem] whitespace-nowrap">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={current(item.href)}
+                class="font-semibold text-navy no-underline hover:underline aria-[current=page]:underline aria-[current=page]:decoration-green aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-5 lg:flex">
+      <a href={telHref} class="hidden items-center gap-2 font-bold whitespace-nowrap text-navy no-underline hover:underline xl:flex">
+        <Icon name="phone" class="h-4 w-4 text-green" />
+        {business.phone}
+      </a>
+      <a href={cta.primaryHref} class="btn-green min-h-11 px-5 py-2.5 whitespace-nowrap">{cta.primary}</a>
+    </div>
+
+    <details class="group lg:hidden">
+      <summary
+        class="flex h-12 w-12 cursor-pointer list-none items-center justify-center border border-line text-navy [&::-webkit-details-marker]:hidden"
+        aria-label="Menu"
+      >
+        <Icon name="menu" class="h-6 w-6 group-open:hidden" />
+        <Icon name="close" class="hidden h-6 w-6 group-open:block" />
+      </summary>
+      <nav aria-label="Mobile" class="absolute inset-x-0 top-full border-b border-line bg-white shadow-md">
+        <ul class="wrap divide-y divide-line py-2">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={current(item.href)} class="block py-3.5 text-lg font-semibold text-navy no-underline">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li class="py-4">
+            <a href={cta.primaryHref} class="btn-green w-full">{cta.primary}</a>
+          </li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

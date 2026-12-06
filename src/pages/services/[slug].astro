@@ -2,98 +2,86 @@
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Photo from "../../components/Photo.astro";
-import CtaBand from "../../components/CtaBand.astro";
-import PhoneIcon from "../../components/PhoneIcon.astro";
-import { services, business, telHref, cityList, serviceArea, type Service } from "../../config/site";
+import CtaPanel from "../../components/CtaPanel.astro";
+import CheckList from "../../components/CheckList.astro";
+import Icon from "../../components/Icon.astro";
+import { services, business, cta, telHref, cityList, serviceArea, type Service } from "../../config/site";
 import { serviceSchema, breadcrumbSchema } from "../../lib/schema";
 
 export const getStaticPaths = (() =>
   services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
 
-interface Props {
-  service: Service;
-}
-const { service } = Astro.props;
-const others = services.filter((s) => s.slug !== service.slug);
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const path = `/services/${s.slug}/`;
+const others = services.filter((x) => x.slug !== s.slug);
 ---
 
 <BaseLayout
-  title={service.name}
-  description={service.metaDescription}
+  title={`${s.name} in ${cityList}, ${serviceArea.stateCode}`}
+  description={s.metaDescription}
   schema={[
-    serviceSchema(service.slug),
+    serviceSchema(s.name, s.metaDescription, path),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Services", path: "/services/" },
-      { name: service.name, path: `/services/${service.slug}/` },
+      { name: s.name, path },
     ]),
   ]}
 >
-  <nav aria-label="Breadcrumb" class="container-page pt-6 text-sm">
-    <ol class="flex flex-wrap gap-1 text-gray-700">
-      <li><a href="/">Home</a> /</li>
-      <li><a href="/services/">Services</a> /</li>
-      <li aria-current="page">{service.name}</li>
-    </ol>
-  </nav>
+  <section class="border-b border-line">
+    <div class="wrap pt-8 pb-10 sm:pb-12">
+      <nav aria-label="Breadcrumb" class="text-sm">
+        <ol class="flex flex-wrap gap-1.5 text-muted">
+          <li><a href="/">Home</a> /</li>
+          <li><a href="/services/">Services</a> /</li>
+          <li aria-current="page">{s.name}</li>
+        </ol>
+      </nav>
+      <p class="label mt-8">{s.fit}</p>
+      <h1 class="mt-3 text-[2.5rem] sm:text-[3.5rem]">{s.name}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted sm:text-xl">{s.summary}</p>
+    </div>
+  </section>
 
-  <article class="container-page grid gap-10 py-10 lg:grid-cols-[3fr_2fr]">
+  <div class="wrap grid gap-12 py-12 lg:grid-cols-[1.6fr_1fr] lg:py-16">
     <div>
-      <h1 class="text-4xl sm:text-5xl">{service.name}</h1>
-      <p class="mt-3 text-xl text-gray-800">{service.summary}</p>
-      <Photo
-        name={service.image}
-        alt={service.imageAlt}
-        priority
-        sizes="(min-width: 1024px) 60vw, 100vw"
-        widths={[640, 960, 1200]}
-        class="mt-8 aspect-[3/2] w-full rounded-2xl object-cover"
-      />
-      <div class="prose-local mt-8 max-w-prose">
-        {service.body.map((p) => <p>{p}</p>)}
-      </div>
-      <p class="max-w-prose text-lg">Available in {cityList}, {serviceArea.stateCode}.</p>
+      <Photo name={s.image} alt={s.imageAlt} priority sizes="(min-width: 1024px) 60vw, 100vw" widths={[480, 720, 960, 1200]} class="aspect-[4/3] w-full object-cover" />
+
+      <h2 class="mt-12 text-[1.9rem]">Signs you need this</h2>
+      <CheckList items={s.signs} class="mt-5 text-lg" />
+
+      <h2 class="mt-12 text-[1.9rem]">How we handle it</h2>
+      <div class="mt-4 max-w-prose space-y-4 text-lg">{s.body.map((p) => <p>{p}</p>)}</div>
+      <p class="mt-4 text-lg">Available for homes and commercial properties in {cityList}, {serviceArea.stateCode}.</p>
     </div>
 
-    <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">
-      <div class="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
-        <h2 class="text-xl">What's included</h2>
-        <ul class="mt-4 space-y-3">
-          {
-            service.includes.map((item) => (
-              <li class="flex gap-3">
-                <svg class="mt-1 h-5 w-5 flex-none text-primary" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z" clip-rule="evenodd" /></svg>
-                <span>{item}</span>
-              </li>
-            ))
-          }
-        </ul>
+    <aside class="space-y-6 lg:sticky lg:top-32 lg:self-start">
+      <div class="border border-line bg-white p-6">
+        <p class="label">What's included</p>
+        <CheckList items={s.includes} class="mt-4" />
       </div>
-      <div class="rounded-2xl bg-primary p-6 text-white">
-        <h2 class="text-xl text-white">Get a price</h2>
-        <p class="mt-2 text-white/90">Free quotes. Call or send a request and we'll get back to you.</p>
-        <div class="mt-4 flex flex-col gap-3">
-          <a href={telHref} class="btn-call"><PhoneIcon /> {business.phone}</a>
-          <a href={`/quote/?service=${encodeURIComponent(service.name)}`} class="btn-outline">Request a Quote</a>
+      <div class="on-navy bg-navy p-6 text-white">
+        <h2 class="text-[1.5rem] text-white">Need this done?</h2>
+        <p class="mt-2 text-white/90">Tell us what's going on. You'll know the price before we start.</p>
+        <div class="mt-5 flex flex-col gap-3">
+          <a href={`${cta.primaryHref}?service=${encodeURIComponent(s.name)}`} class="btn-soft">{cta.primary}</a>
+          <a href={telHref} class="btn-line-light"><Icon name="phone" class="h-4 w-4" /> {business.phone}</a>
         </div>
       </div>
     </aside>
-  </article>
+  </div>
 
-  <section class="container-page pb-16" aria-labelledby="other-heading">
-    <h2 id="other-heading" class="text-2xl">Other services</h2>
-    <ul class="mt-4 flex flex-wrap gap-3">
-      {
-        others.map((s) => (
-          <li>
-            <a href={`/services/${s.slug}/`} class="inline-block rounded-full border border-primary/40 bg-white px-4 py-2 font-medium">
-              {s.name}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="border-t border-line bg-white py-12" aria-labelledby="more-heading">
+    <div class="wrap">
+      <h2 id="more-heading" class="text-[1.6rem]">Other services</h2>
+      <ul class="mt-5 flex flex-wrap gap-3">
+        {others.map((o) => (
+          <li><a href={`/services/${o.slug}/`} class="inline-block border border-line px-4 py-2.5 font-semibold text-navy no-underline hover:border-green">{o.name}</a></li>
+        ))}
+      </ul>
+    </div>
   </section>
 
-  <CtaBand />
+  <CtaPanel />
 </BaseLayout>

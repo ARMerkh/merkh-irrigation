@@ -1,30 +1,19 @@
 ---
-import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
 import type { Service } from "../config/site";
-
 interface Props {
   service: Service;
-  headingLevel?: "h2" | "h3";
+  level?: "h2" | "h3";
 }
-const { service, headingLevel = "h3" } = Astro.props;
-const Heading = headingLevel;
+const { service, level = "h3" } = Astro.props;
+const H = level;
 ---
-
-<article class="group relative flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
-  <Photo
-    name={service.image}
-    alt={service.imageAlt}
-    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-    widths={[400, 640, 800]}
-    class="aspect-[3/2] w-full object-cover"
-  />
-  <div class="flex flex-1 flex-col p-5">
-    <Heading class="text-xl">
-      <a href={`/services/${service.slug}/`} class="text-ink after:absolute after:inset-0 hover:no-underline">
-        {service.name}
-      </a>
-    </Heading>
-    <p class="mt-2 flex-1 text-base leading-relaxed">{service.summary}</p>
-    <span class="mt-4 font-semibold text-primary" aria-hidden="true">Learn more &rarr;</span>
-  </div>
+<article class="group relative flex flex-col border border-line bg-white p-6 transition-colors hover:border-green">
+  <H class="text-[1.45rem]">
+    <a href={`/services/${service.slug}/`} class="text-navy no-underline after:absolute after:inset-0">{service.name}</a>
+  </H>
+  <p class="mt-2 flex-1 text-body">{service.summary}</p>
+  <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-green" aria-hidden="true">
+    Details <Icon name="arrow" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+  </span>
 </article>
