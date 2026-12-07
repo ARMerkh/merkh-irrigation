@@ -426,9 +426,9 @@ export const about = {
 export const request = {
   headline: "Request service",
   intro:
-    "Tell us what's going on and we'll get back to you within one business day with next steps. TODO: confirm the response time you can keep. For water running that won't stop, call.",
+    "Tell us what's going on and we'll get back to you within one business day with next steps. For water running that won't stop, call.",
   success:
-    "Thanks. We got your request and will be in touch within one business day. TODO: match the response time above.",
+    "Thanks. We got your request and will be in touch within one business day.",
   /** Options for "Property type" on the form. */
   propertyTypes: ["Home", "Commercial property", "HOA or common area"],
 };
