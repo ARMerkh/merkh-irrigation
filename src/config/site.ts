@@ -450,11 +450,11 @@ export const seo = {
 
 export const integrations = {
   /**
-   * Cloudflare Turnstile site key (public). The default is Cloudflare's
-   * always-pass TEST key: replace it before launch. The secret goes in
-   * `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+   * Cloudflare Turnstile site key (public), from the "Merkh Irrigation quote
+   * form" widget (hostnames: merkhirrigation.com, armerkh.workers.dev). The
+   * matching secret goes in the Worker's TURNSTILE_SECRET_KEY secret.
    */
-  turnstileSiteKey: "1x00000000000000000000AA",
+  turnstileSiteKey: "0x4AAAAAAGjWKr8wWzhY_GtA",
   /** Cloudflare Web Analytics token. Leave empty for no analytics. */
   cloudflareAnalyticsToken: "",
 };
