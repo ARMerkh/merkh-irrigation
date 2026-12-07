@@ -474,6 +474,7 @@ export const serviceBySlug = (slug: string) => services.find((s) => s.slug === s
 export const nav = [
   ...audiences.map((a) => ({ href: `/${a.slug}/`, label: a.name })),
   { href: "/services/", label: "Services" },
+  { href: "/pricing/", label: "Pricing" },
   { href: "/service-area/", label: "Service Area" },
   { href: "/about/", label: "About" },
 ];

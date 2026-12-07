@@ -63,7 +63,7 @@ const others = services.filter((x) => x.slug !== s.slug);
       </div>
       <div class="on-navy rounded-[22px] bg-navy p-6 text-white">
         <h2 class="text-[1.5rem] text-white">Need this done?</h2>
-        <p class="mt-2 text-white/90">Tell us what's going on. You'll know the price before we start.</p>
+        <p class="mt-2 text-white/90">Tell us what's going on. You'll know the price before we start. <a href="/pricing/" class="font-bold text-white">See our prices</a>.</p>
         <div class="mt-5 flex flex-col gap-3">
           <a href={`${cta.primaryHref}?service=${encodeURIComponent(s.name)}`} class="btn-soft">{cta.primary}</a>
           <a href={telHref} class="btn-line-light"><Icon name="phone" class="h-4 w-4" /> {business.phone}</a>

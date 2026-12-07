@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import CtaPanel from "../components/CtaPanel.astro";
+import Icon from "../components/Icon.astro";
+import { business, telHref, cityList, serviceArea, services } from "../config/site";
+import { pricing } from "../config/pricing";
+import { breadcrumbSchema } from "../lib/schema";
+
+const serviceName = (slug?: string) => services.find((s) => s.slug === slug)?.name;
+---
+
+<BaseLayout
+  title={`Sprinkler Repair Prices in ${cityList}, ${serviceArea.stateCode}`}
+  description={`Flat prices for sprinkler repair, valves, leaks, seasonal servicing and controllers from ${business.name} in ${cityList}, ${serviceArea.stateCode}.`}
+  schema={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing/" }])]}
+>
+  <PageIntro label="Pricing" title={pricing.headline} intro={pricing.intro} />
+
+  <section class="section pt-0">
+    <div class="wrap grid gap-5 lg:grid-cols-2">
+      {pricing.groups.map((g) => (
+        <section class="card p-6 sm:p-8" aria-labelledby={`price-${g.title}`}>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id={`price-${g.title}`} class="text-[1.6rem]">{g.title}</h2>
+            {g.serviceSlug && serviceName(g.serviceSlug) && (
+              <a href={`/services/${g.serviceSlug}/`} class="text-sm font-bold text-green">
+                About {serviceName(g.serviceSlug)?.toLowerCase()}
+              </a>
+            )}
+          </div>
+          <dl class="mt-4 divide-y divide-line">
+            {g.items.map((it) => (
+              <div class="flex items-start justify-between gap-4 py-3">
+                <dt>
+                  <span class="font-bold text-navy">{it.name}</span>
+                  {it.unit && <span class="text-muted"> · {it.unit}</span>}
+                  {it.note && <span class="mt-1 block text-sm text-muted">{it.note}</span>}
+                </dt>
+                <dd class="flex-none whitespace-nowrap font-serif text-xl text-navy">{it.price}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+    <div class="wrap mt-8">
+      <ul class="max-w-3xl space-y-2 text-lg">
+        {pricing.notes.map((n) => (
+          <li class="flex gap-3"><Icon name="check" class="mt-1 h-5 w-5 flex-none text-green" /> {n}</li>
+        ))}
+      </ul>
+      <p class="mt-6 text-lg">
+        Not sure what you need? Call <a href={telHref} class="font-bold">{business.phone}</a> and describe what you're seeing.
+      </p>
+    </div>
+  </section>
+
+  <CtaPanel />
+</BaseLayout>

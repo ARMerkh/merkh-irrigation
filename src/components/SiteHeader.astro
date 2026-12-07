@@ -17,7 +17,7 @@ const { logo } = brand;
   </div>
 </div>
 <header class="relative z-40 bg-warm/95 backdrop-blur lg:sticky lg:top-0">
-  <div class="wrap flex items-center justify-between gap-6 py-3">
+  <div class="wrap flex items-center justify-between gap-6 py-3 lg:gap-4 xl:gap-6">
     <a href="/" aria-label={logo.homeLinkLabel} class="block flex-none py-1.5">
       <img
         src={logo.onLight}
@@ -25,19 +25,19 @@ const { logo } = brand;
         width={logo.width}
         height={logo.height}
         style={`--w-m:${logo.headerWidthMobile}px;--w-d:${logo.headerWidthDesktop}px`}
-        class="h-auto w-(--w-m) lg:w-(--w-d)"
+        class="h-auto w-(--w-m) lg:w-[160px] xl:w-(--w-d)"
       />
     </a>
 
     <nav aria-label="Main" class="card hidden rounded-full p-1.5 lg:block">
-      <ul class="flex items-center gap-1 text-[0.95rem] whitespace-nowrap">
+      <ul class="flex items-center gap-0.5 text-[0.85rem] whitespace-nowrap xl:gap-1 xl:text-[0.95rem]">
         {
           nav.map((item) => (
             <li>
               <a
                 href={item.href}
                 aria-current={current(item.href)}
-                class="block rounded-full px-4 py-2 font-semibold text-navy no-underline hover:bg-soft-tint aria-[current=page]:bg-soft-tint aria-[current=page]:text-green"
+                class="block rounded-full px-2.5 py-2 font-semibold xl:px-4 text-navy no-underline hover:bg-soft-tint aria-[current=page]:bg-soft-tint aria-[current=page]:text-green"
               >
                 {item.label}
               </a>
