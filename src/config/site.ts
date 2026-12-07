@@ -34,10 +34,10 @@ export const business = {
   summary: "Irrigation repair and servicing for homes and commercial properties.",
   owner: "[Owner Name]",
   ownerFirstName: "[Owner]",
-  /** Display format. 555-01xx numbers are reserved for fiction and never ring. */
-  phone: "(281) 555-0100",
+  /** Display format. */
+  phone: "(281) 671-4433",
   /** E.164 format for tel: links and schema. Must match `phone`. */
-  phoneE164: "+12815550100",
+  phoneE164: "+12816714433",
   /** Public email. Also the default inbox for service requests. */
   email: "info@merkhirrigation.com",
   /** Production URL, no trailing slash. Used for canonical URLs and the sitemap. */
