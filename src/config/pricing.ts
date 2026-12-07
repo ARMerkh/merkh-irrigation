@@ -72,7 +72,6 @@ export const pricing = {
       title: "Seasonal servicing",
       serviceSlug: "seasonal-servicing",
       items: [
-        { name: "System Efficiency Service", price: "$175", unit: "up to 8 zones", note: "Catch-can test on each zone to measure precipitation rate and distribution uniformity, a custom watering schedule from the measured rates, and the controller programmed to match. $15 per zone over 8." },
         { name: "Seasonal checkup", price: "$95", unit: "up to 8 zones", note: "Every zone inspected, controller adjusted for the season, written estimate for any repairs." },
         { name: "Freeze prep", price: "$50", unit: "up to 8 zones", note: "Winter schedule, freeze sensor check, and exposed parts drained where needed." },
         { name: "Freeze prep plus spring checkup", price: "$125", unit: "up to 8 zones" },
