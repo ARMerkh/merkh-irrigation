@@ -94,7 +94,7 @@ export const pricing = {
       title: "Drip, new zones and installs",
       serviceSlug: "new-zones-and-installs",
       items: [
-        { name: "Add a zone to an existing system", price: "From $300", unit: "per zone" },
+        { name: "Add a zone to an existing system", price: "From $550", unit: "per zone", note: "Includes the valve, wiring and up to 6 heads. Exact price after a site visit." },
         { name: "Spray-to-drip zone conversion", price: "Free quote" },
         { name: "New irrigation system", price: "Free quote", note: "Priced after a site visit." },
       ],
