@@ -1,0 +1,256 @@
+---
+// System Efficiency Service. Copy lives in src/config/efficiency.ts; the price
+// comes from the "System efficiency" group in src/config/pricing.ts.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Photo from "../../components/Photo.astro";
+import CtaPanel from "../../components/CtaPanel.astro";
+import CheckList from "../../components/CheckList.astro";
+import Icon from "../../components/Icon.astro";
+import { business, cta, telHref, serviceBySlug, services, type IconKey } from "../../config/site";
+import { efficiency as e } from "../../config/efficiency";
+import { pricing } from "../../config/pricing";
+import { serviceSchema, breadcrumbSchema } from "../../lib/schema";
+
+const s = serviceBySlug("sprinkler-audit");
+const path = `/services/${s.slug}/`;
+const bookHref = `${cta.primaryHref}?service=${encodeURIComponent(s.name)}`;
+const priceGroup = pricing.groups.find((g) => g.serviceSlug === s.slug);
+const cert = business.auditorCertification;
+const others = services.filter((x) => x.slug !== s.slug);
+const r = e.sampleReport;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: e.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+
+<BaseLayout
+  title={e.title}
+  description={e.metaDescription}
+  schema={[
+    serviceSchema(s.name, e.metaDescription, path),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services/" },
+      { name: s.name, path },
+    ]),
+    faqSchema,
+  ]}
+>
+  <!-- Hero -->
+  <section>
+    <div class="wrap grid gap-10 pt-8 pb-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:pb-16">
+      <div>
+        <nav aria-label="Breadcrumb" class="text-sm">
+          <ol class="flex flex-wrap gap-1.5 text-muted">
+            <li><a href="/">Home</a> /</li>
+            <li><a href="/services/">Services</a> /</li>
+            <li aria-current="page">{s.name}</li>
+          </ol>
+        </nav>
+        <p class="label mt-8">{e.label}</p>
+        <h1 class="mt-3 text-[2.5rem] sm:text-[3.5rem]">{e.headline}</h1>
+        <p class="mt-4 max-w-xl text-lg text-muted sm:text-xl">{e.subhead}</p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href={bookHref} class="btn-green">Book a sprinkler audit</a>
+          <a href={telHref} class="btn-tint"><Icon name="phone" class="h-4 w-4" /> {business.phone}</a>
+        </div>
+        {cert.name && (
+          <p class="mt-6 inline-flex items-center gap-2 font-semibold text-green">
+            <Icon name="shield" class="h-5 w-5" /> {cert.name}, {cert.issuer}
+          </p>
+        )}
+      </div>
+      <Photo name={s.image} alt={s.imageAlt} priority sizes="(min-width: 1024px) 45vw, 100vw" widths={[480, 720, 960, 1200]} class="aspect-[4/3] w-full rounded-[22px] object-cover" />
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="section bg-white" aria-labelledby="who-heading">
+    <div class="wrap">
+      <h2 id="who-heading" class="text-center text-[2rem] sm:text-[2.5rem]">{e.whoHeading}</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {e.who.map((w) => (
+          <div class="card p-6">
+            <span class="icon-dot"><Icon name={w.icon as IconKey} class="h-6 w-6" /></span>
+            <h3 class="mt-4 text-[1.3rem]">{w.title}</h3>
+            <p class="mt-2">{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What we test -->
+  <section class="section" aria-labelledby="tested-heading">
+    <div class="wrap">
+      <div class="max-w-3xl">
+        <h2 id="tested-heading" class="text-[2rem] sm:text-[2.5rem]">{e.testedHeading}</h2>
+        <p class="mt-4 text-lg">{e.testedIntro}</p>
+      </div>
+      <ol class="mt-10 grid gap-5 lg:grid-cols-3">
+        {e.tested.map((t, i) => (
+          <li class="card p-6">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy font-serif text-lg text-white">{i + 1}</span>
+            <h3 class="mt-4 text-[1.4rem]">{t.title}</h3>
+            <p class="mt-2">{t.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <h2 class="mt-16 text-[2rem]">{e.whyHeading}</h2>
+      <div class="mt-6 grid gap-6 lg:grid-cols-3">
+        {e.why.map((w) => (
+          <div class="flex gap-3">
+            <span class="mt-1 inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-soft-tint text-green"><Icon name="check" class="h-4 w-4" /></span>
+            <div>
+              <h3 class="font-sans text-lg font-bold text-navy">{w.title}</h3>
+              <p class="mt-1">{w.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What you get: sample report -->
+  <section class="section bg-white" aria-labelledby="report-heading">
+    <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:items-start">
+      <div>
+        <h2 id="report-heading" class="text-[2rem] sm:text-[2.5rem]">{e.reportHeading}</h2>
+        <p class="mt-4 text-lg">{e.reportIntro}</p>
+        <CheckList items={e.reportIncludes} class="mt-6 text-lg" />
+      </div>
+
+      <figure class="card overflow-hidden border border-line p-0">
+        <div class="flex items-center justify-between gap-4 bg-navy px-6 py-4 text-white">
+          <span class="font-serif text-xl">System Efficiency Report</span>
+          <span class="text-sm text-white/80">Sample</span>
+        </div>
+        <div class="p-6">
+          <table class="w-full text-left text-sm sm:text-base">
+            <caption class="sr-only">Sample distribution uniformity scores by zone</caption>
+            <thead class="text-muted">
+              <tr class="border-b border-line">
+                <th scope="col" class="py-2 font-semibold">Zone</th>
+                <th scope="col" class="py-2 font-semibold">Type</th>
+                <th scope="col" class="py-2 font-semibold">Rate</th>
+                <th scope="col" class="py-2 text-right font-semibold">DU (target {r.target}%+)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              {r.zones.map((z) => (
+                <tr>
+                  <th scope="row" class="py-3 font-bold text-navy">{z.zone}<span class="block text-xs font-normal text-muted">{z.area}</span></th>
+                  <td class="py-3">{z.type}</td>
+                  <td class="py-3 whitespace-nowrap">{z.rate}</td>
+                  <td class="py-3 text-right">
+                    <span class={`inline-block rounded-full px-3 py-1 font-bold ${z.du >= r.target ? "bg-soft-tint text-green" : "bg-[#F6E3D3] text-[#8A3B12]"}`}>
+                      {z.du}%{z.du < r.target && <span class="sr-only"> (below target)</span>}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <p class="mt-6 font-sans text-sm font-bold tracking-wide text-navy uppercase">Problem spots</p>
+          <ul class="mt-2 space-y-1 text-sm sm:text-base">
+            {r.problems.map((p) => <li class="flex gap-2"><span aria-hidden="true" class="text-[#8A3B12]">●</span>{p}</li>)}
+          </ul>
+
+          <p class="mt-6 font-sans text-sm font-bold tracking-wide text-navy uppercase">Recommended schedule</p>
+          <dl class="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4 sm:text-base">
+            {r.schedule.map((z) => (
+              <div class="rounded-xl bg-warm px-3 py-2">
+                <dt class="text-muted">{z.zone}</dt>
+                <dd class="font-bold text-navy">{z.minutes} <span class="font-normal text-muted">× {z.cycles.replace(" cycles", "")}</span></dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-2 text-sm text-muted">{r.note}</p>
+        </div>
+        <figcaption class="border-t border-line px-6 py-3 text-sm text-muted">Sample report for illustration. Your zones and numbers will differ.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Fixes + price -->
+  <section class="section" aria-labelledby="fix-heading">
+    <div class="wrap grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+      <div>
+        <h2 id="fix-heading" class="text-[2rem] sm:text-[2.5rem]">{e.fixHeading}</h2>
+        <p class="mt-4 max-w-prose text-lg">{e.fixIntro}</p>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+          {e.fixes.map((f) => (
+            <div class="card p-6">
+              <h3 class="text-[1.25rem]">{f.href ? <a href={f.href} class="text-navy">{f.title}</a> : f.title}</h3>
+              <p class="mt-2">{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="space-y-6 lg:sticky lg:top-32 lg:self-start" aria-labelledby="price-heading">
+        <div class="card p-6">
+          <p id="price-heading" class="label">{e.priceHeading}</p>
+          {priceGroup && (
+            <dl class="mt-3 divide-y divide-line">
+              {priceGroup.items.map((it) => (
+                <div class="flex items-start justify-between gap-4 py-3">
+                  <dt>
+                    <span class="font-bold text-navy">{it.name}</span>
+                    {it.unit && <span class="text-muted"> · {it.unit}</span>}
+                  </dt>
+                  <dd class="flex-none font-serif text-xl whitespace-nowrap text-navy">{it.price}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p class="mt-3 text-sm text-muted">Fixes are priced separately, and you approve them first. <a href="/pricing/">See all prices</a>.</p>
+        </div>
+        <div class="on-navy rounded-[22px] bg-navy p-6 text-white">
+          <h2 class="text-[1.5rem] text-white">Book your audit</h2>
+          <p class="mt-2 text-white/90">Tell us how many zones you have and what you've noticed. We'll set a time that works.</p>
+          <div class="mt-5 flex flex-col gap-3">
+            <a href={bookHref} class="btn-soft">Book a sprinkler audit</a>
+            <a href={telHref} class="btn-line-light"><Icon name="phone" class="h-4 w-4" /> {business.phone}</a>
+          </div>
+        </div>
+        {cert.name && (
+          <div class="card p-6">
+            <p class="label">Certified auditor</p>
+            <p class="mt-3 font-bold text-navy">{cert.name}</p>
+            <p class="text-muted">{cert.issuer}{cert.number && ` · #${cert.number}`}</p>
+            {cert.verifyUrl && <a href={cert.verifyUrl} class="mt-2 inline-block text-sm font-bold" rel="noopener">Verify certification</a>}
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-white" aria-labelledby="faq-heading">
+    <div class="wrap max-w-3xl">
+      <h2 id="faq-heading" class="text-[2rem]">{e.faqHeading}</h2>
+      <div class="mt-6 divide-y divide-line border-y border-line">
+        {e.faqs.map((f) => (
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <Icon name="arrow" class="h-5 w-5 flex-none text-green transition-transform group-open:rotate-90" />
+            </summary>
+            <p class="mt-3">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-8 text-sm text-muted">Other services:{" "}
+        {others.map((o, i) => <>{i > 0 && " · "}<a href={`/services/${o.slug}/`}>{o.name}</a></>)}
+      </p>
+    </div>
+  </section>
+
+  <CtaPanel title={e.ctaTitle} text={e.ctaText} />
+</BaseLayout>

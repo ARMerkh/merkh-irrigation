@@ -9,7 +9,7 @@ import { services, business, cta, telHref, cityList, serviceArea, type Service }
 import { serviceSchema, breadcrumbSchema } from "../../lib/schema";
 
 export const getStaticPaths = (() =>
-  services.map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
+  services.filter((s) => !s.customPage).map((service) => ({ params: { slug: service.slug }, props: { service } }))) satisfies GetStaticPaths;
 
 interface Props { service: Service }
 const { service: s } = Astro.props;
