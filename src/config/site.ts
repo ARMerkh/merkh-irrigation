@@ -378,7 +378,7 @@ export const home = {
   /** Hero photo (src/assets/photos/) and the small note card that sits on it. */
   heroImage: "hero.jpg",
   heroImageAlt: "Merkh Irrigation technician adjusting a sprinkler head",
-  heroNote: { title: "Repairs, usually same week", text: "TODO: confirm the turnaround you can keep" },
+  heroNote: { title: "Same-day repairs when available", text: "Most repairs are done the same day, depending on our schedule." },
   /** Short reassurance tags shown above the headline. */
   badges: ["TCEQ licensed", "Insured", "Price before work"],
   problemsHeading: "What we fix",
