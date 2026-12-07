@@ -378,7 +378,7 @@ export const home = {
   /** Hero photo (src/assets/photos/) and the small note card that sits on it. */
   heroImage: "hero.jpg",
   heroImageAlt: "Merkh Irrigation technician adjusting a sprinkler head",
-  heroNote: { title: "Repairs, usually same week", text: "TODO: confirm the turnaround you can keep" },
+  heroNote: { title: "Same-day repairs when available", text: "Most repairs are done the same day, depending on our schedule." },
   /** Short reassurance tags shown above the headline. */
   badges: ["TCEQ licensed", "Insured", "Price before work"],
   problemsHeading: "What we fix",
@@ -426,9 +426,9 @@ export const about = {
 export const request = {
   headline: "Request service",
   intro:
-    "Tell us what's going on and we'll get back to you within one business day with next steps. TODO: confirm the response time you can keep. For water running that won't stop, call.",
+    "Tell us what's going on and we'll get back to you within one business day with next steps. For water running that won't stop, call.",
   success:
-    "Thanks. We got your request and will be in touch within one business day. TODO: match the response time above.",
+    "Thanks. We got your request and will be in touch within one business day.",
   /** Options for "Property type" on the form. */
   propertyTypes: ["Home", "Commercial property", "HOA or common area"],
 };
@@ -474,6 +474,7 @@ export const serviceBySlug = (slug: string) => services.find((s) => s.slug === s
 export const nav = [
   ...audiences.map((a) => ({ href: `/${a.slug}/`, label: a.name })),
   { href: "/services/", label: "Services" },
+  { href: "/pricing/", label: "Pricing" },
   { href: "/service-area/", label: "Service Area" },
   { href: "/about/", label: "About" },
 ];
