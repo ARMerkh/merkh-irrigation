@@ -83,9 +83,9 @@ export const pricing = {
       title: "System efficiency",
       serviceSlug: "sprinkler-audit",
       items: [
-        // TODO: set the price. The service page reads these two lines too.
-        { name: "System Efficiency Service", price: "[Price]", unit: "up to 8 zones", note: "Catch-can test on every applicable zone, one-page report and a custom watering schedule." },
-        { name: "Each zone over 8", price: "[Price]", unit: "per zone" },
+        // The service page reads these two lines too.
+        { name: "System Efficiency Service", price: "$175", unit: "up to 8 zones", note: "Catch-can test on every applicable zone, one-page report and a custom watering schedule." },
+        { name: "Each zone over 8", price: "$15", unit: "per zone" },
       ],
     },
     {
