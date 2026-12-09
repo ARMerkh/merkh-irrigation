@@ -54,8 +54,8 @@ export const pricing = {
       serviceSlug: "sprinkler-repair",
       items: [
         { name: "Replace solenoid", price: "$110" },
-        { name: "Replace diaphragm and solenoid", price: "$195" },
-        { name: "Replace valve", price: "From $265" },
+        { name: "Replace diaphragm and solenoid", price: "$165" },
+        { name: "Replace valve", price: "From $225" },
         { name: "Locate a buried valve", price: "$45" },
       ],
     },
@@ -72,11 +72,11 @@ export const pricing = {
       title: "Seasonal servicing",
       serviceSlug: "seasonal-servicing",
       items: [
-        { name: "System checkup and seasonal schedule", price: "$75", unit: "up to 8 zones", note: "Every zone inspected, controller set for the season, written estimate for any repairs." },
+        { name: "Seasonal checkup", price: "$95", unit: "up to 8 zones", note: "Every zone inspected, controller adjusted for the season, written estimate for any repairs." },
         { name: "Freeze prep", price: "$50", unit: "up to 8 zones", note: "Winter schedule, freeze sensor check, and exposed parts drained where needed." },
-        { name: "Freeze prep plus spring checkup", price: "$115", unit: "up to 8 zones" },
+        { name: "Freeze prep plus spring checkup", price: "$125", unit: "up to 8 zones" },
         { name: "Insulated cover for exposed pipe, installed", price: "$85" },
-        { name: "Each zone over 8", price: "$10", unit: "per zone" },
+        { name: "Each zone over 8", price: "$10", unit: "per zone", note: "For seasonal checkups and freeze prep." },
       ],
     },
     {
@@ -94,7 +94,7 @@ export const pricing = {
       title: "Drip, new zones and installs",
       serviceSlug: "new-zones-and-installs",
       items: [
-        { name: "Add a zone to an existing system", price: "From $300", unit: "per zone" },
+        { name: "Add a zone to an existing system", price: "From $550", unit: "per zone", note: "Includes the valve, wiring and up to 6 heads. Exact price after a site visit." },
         { name: "Spray-to-drip zone conversion", price: "Free quote" },
         { name: "New irrigation system", price: "Free quote", note: "Priced after a site visit." },
       ],
