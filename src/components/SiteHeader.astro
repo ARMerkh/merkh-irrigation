@@ -3,7 +3,10 @@ import Icon from "./Icon.astro";
 import { brand, business, cta, nav, telHref, cityList } from "../config/site";
 
 const path = Astro.url.pathname;
-const current = (href: string) => (path === href || path.startsWith(href) ? "page" : undefined);
+const matches = (href: string) => path === href || path.startsWith(href);
+// Highlight only the most specific match (e.g. Sprinkler Audit, not also Services).
+const best = nav.map((n) => n.href).filter(matches).sort((a, b) => b.length - a.length)[0];
+const current = (href: string) => (href === best ? "page" : undefined);
 const { logo } = brand;
 ---
 
@@ -33,7 +36,7 @@ const { logo } = brand;
       <ul class="flex items-center gap-0.5 text-[0.85rem] whitespace-nowrap xl:gap-1 xl:text-[0.95rem]">
         {
           nav.map((item) => (
-            <li>
+            <li class={item.wideOnly ? "hidden xl:block" : undefined}>
               <a
                 href={item.href}
                 aria-current={current(item.href)}

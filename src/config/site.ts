@@ -48,6 +48,13 @@ export const business = {
     number: "LI[0000000]",
     verifyUrl: "https://www.tceq.texas.gov/licensing",
   },
+  /**
+   * Irrigation Association auditor certification, shown on the System
+   * Efficiency Service page. Leave `name` empty to hide it. When earned, fill
+   * in e.g. name: "Certified Landscape Irrigation Auditor (CLIA)",
+   * number: "<certificate number>", verifyUrl: "https://www.irrigation.org/".
+   */
+  auditorCertification: { name: "", issuer: "Irrigation Association", number: "", verifyUrl: "" },
   /** TODO: confirm liability coverage before showing "Licensed and insured". */
   insured: true,
   /** TODO: confirm the year the business started (used in schema only). */
@@ -139,6 +146,11 @@ export type Service = {
   imageAlt: string;
   /** Who it's for: shown as a small label. */
   fit: "Homes" | "Commercial" | "Homes and commercial";
+  /**
+   * True when the service has its own page file in src/pages/services/
+   * instead of the shared template. It still shows in service lists.
+   */
+  customPage?: boolean;
 };
 
 export const services: Service[] = [
@@ -170,6 +182,27 @@ export const services: Service[] = [
     image: "sprinkler-repair.jpg",
     imageAlt: "Technician replacing a broken sprinkler head",
     fit: "Homes and commercial",
+  },
+  {
+    // Full page copy lives in src/config/efficiency.ts.
+    slug: "sprinkler-audit",
+    icon: "gauge",
+    name: "System Efficiency Service",
+    summary: "Catch-can tests on every zone, a scored report, and a watering schedule built on real measurements.",
+    metaDescription:
+      "Sprinkler audit in Katy and west Houston, TX. Catch-can tests measure each zone's precipitation rate and uniformity, with a one-page report and custom watering schedule.",
+    signs: [
+      "Your water bill is too high",
+      "Brown spots and soggy spots in the same yard",
+      "You just bought the house and don't know the system",
+      "Your HOA or MUD is asking residents to save water",
+    ],
+    body: [],
+    includes: [],
+    image: "seasonal-checkup.jpg",
+    imageAlt: "Technician checking a sprinkler head during a zone test",
+    fit: "Homes",
+    customPage: true,
   },
   {
     slug: "seasonal-servicing",
@@ -329,7 +362,7 @@ export const audiences: Audience[] = [
       { title: "We check the whole system", text: "Not just the spot you noticed. You get a short list of anything else worth knowing." },
       { title: "We set it up to run right", text: "Run times by zone and your water provider's watering days programmed in." },
     ],
-    serviceSlugs: ["sprinkler-repair", "seasonal-servicing", "smart-controllers", "drip-irrigation"],
+    serviceSlugs: ["sprinkler-repair", "sprinkler-audit", "seasonal-servicing", "smart-controllers"],
     image: "home-irrigation.jpg",
     imageAlt: "Sprinklers watering the front lawn of a house",
   },
@@ -471,9 +504,11 @@ export const cityList =
     : `${cityNames.slice(0, -1).join(", ")}, and ${cityNames[cityNames.length - 1]}`;
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug)!;
 
-export const nav = [
+/** `wideOnly` items are left out of the desktop bar below 1280px (they stay in the mobile menu). */
+export const nav: { href: string; label: string; wideOnly?: boolean }[] = [
   ...audiences.map((a) => ({ href: `/${a.slug}/`, label: a.name })),
   { href: "/services/", label: "Services" },
+  { href: "/services/sprinkler-audit/", label: "Sprinkler Audit", wideOnly: true },
   { href: "/pricing/", label: "Pricing" },
   { href: "/service-area/", label: "Service Area" },
   { href: "/about/", label: "About" },
