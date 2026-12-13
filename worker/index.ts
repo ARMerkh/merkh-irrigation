@@ -22,7 +22,8 @@ interface Env {
   ASSETS: Fetcher;
   /** Cloudflare Email Sending binding. Absent if removed from wrangler.jsonc. */
   EMAIL?: SendEmail;
-  TURNSTILE_SECRET_KEY: string;
+  /** Optional: without it the Turnstile check is skipped (honeypot only). */
+  TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
   LEAD_TO_EMAIL?: string;
   LEAD_FROM_EMAIL?: string;
@@ -100,11 +101,17 @@ async function handleQuote(request: Request, env: Env): Promise<Response> {
   const problem = validate(lead);
   if (problem) return reply(400, false, problem);
 
-  const ip = request.headers.get("CF-Connecting-IP") ?? undefined;
-  const token = String(form.get("cf-turnstile-response") ?? "");
-  const human = await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip);
-  if (!human) {
-    return reply(403, false, "We couldn't confirm you're not a bot. Please try again.");
+  // Turnstile turns on as soon as TURNSTILE_SECRET_KEY is set. Until then the
+  // honeypot above is the only bot filter, so leads still come through.
+  if (env.TURNSTILE_SECRET_KEY) {
+    const ip = request.headers.get("CF-Connecting-IP") ?? undefined;
+    const token = String(form.get("cf-turnstile-response") ?? "");
+    const human = await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip);
+    if (!human) {
+      return reply(403, false, "We couldn't confirm you're not a bot. Please try again.");
+    }
+  } else {
+    console.warn("TURNSTILE_SECRET_KEY not set: skipping Turnstile check");
   }
 
   try {
