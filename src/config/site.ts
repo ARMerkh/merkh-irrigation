@@ -8,7 +8,7 @@
  *
  *  New client checklist (full version in README.md):
  *    1. Fill in everything marked [BRACKETS] or "TODO:".
- *    2. Drop the client's brand package in brand/ and copy the logo SVGs and
+ *    2. Drop the client's brand package in brand/ and copy the logo files and
  *       icons into public/ (see README "Onboarding a new client").
  *    3. Swap the photos in src/assets/photos/ (same file names, or change the
  *       `image` fields below).
@@ -76,15 +76,15 @@ export const business = {
 
 export const brand = {
   logo: {
-    /** Full color, for white or Warm White backgrounds. */
-    onLight: "/logo/merkh-logo-primary.svg",
-    /** White and Soft Green, for Field Navy backgrounds. */
-    onDark: "/logo/merkh-logo-reverse.svg",
-    width: 658,
-    height: 271,
-    /** Guidelines: 220px on desktop, at least 180px in the mobile header. */
-    headerWidthDesktop: 220,
-    headerWidthMobile: 180,
+    /** Stacked full-color logo (transparent WebP), for white or Warm White backgrounds. */
+    src: "/logo/merkh-irrigation-logo-240.webp",
+    /** 2x version for high-density screens and the larger footer logo. */
+    src2x: "/logo/merkh-irrigation-logo-480.webp",
+    width: 480,
+    height: 438,
+    /** The logo is stacked (nearly square), so the header sizes it by height. */
+    headerHeightDesktop: 84,
+    headerHeightMobile: 64,
     /** Accessible name for the logo link (guidelines). */
     homeLinkLabel: "Merkh Irrigation home",
   },
