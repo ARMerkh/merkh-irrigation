@@ -39,7 +39,7 @@
     }
   }
   // Secrets (never commit these; set with `npx wrangler secret put <NAME>`):
-  //   TURNSTILE_SECRET_KEY  required
+  //   TURNSTILE_SECRET_KEY  recommended (without it the form relies on the honeypot only)
   //   RESEND_API_KEY        only if using Resend instead of Cloudflare Email
   //   LEAD_TO_EMAIL         inbox for quote requests (see vars above)
 }
