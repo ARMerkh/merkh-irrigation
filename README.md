@@ -33,7 +33,7 @@ All business details live in **one file**, [`src/config/site.ts`](src/config/sit
 src/config/site.ts      ← ALL business info, page copy, brand palette/fonts/logo, SEO defaults
 src/assets/photos/      ← Photos, referenced by file name from site.ts
 brand/                  ← Original brand package as delivered (guidelines PDF, logos, icons)
-public/                 ← Copies the site serves: logo/*.svg, favicon.svg/.ico, apple-touch-icon.png, icon-512.png, og-image.png
+public/                 ← Copies the site serves: logo/*.webp, favicon.ico, favicon-32.png, apple-touch-icon.png, icon-512.png, og-image.png
 src/pages/              ← Home; Home Irrigation and Commercial Irrigation ([audience].astro); services (+ one page each);
                           service area; about; request-service; thanks; 404; robots.txt
 src/components/         ← Header, footer, mobile call bar, request form, page intro, CTA panel, cards
@@ -186,7 +186,7 @@ With the test secret in `.dev.vars`, Turnstile accepts the dummy token and the s
    - `seo`: title suffix (include the main city), default description.
    - `integrations`: Turnstile site key, optional Web Analytics token.
 3. **Swap photos** in `src/assets/photos/`. Keep the same file names, or change the `image` fields in `site.ts`. The guidelines call for close-ups of sprinklers, valves, controllers, and hands-on service; real site or crew photos when available. Aim for at least 1200px wide. Astro resizes them and serves AVIF/WebP automatically. Update the `imageAlt` text to describe the new photo.
-4. **Replace brand assets.** Put the client's package in `brand/`, then copy the light and dark logo SVGs into `public/logo/` (update `brand.logo` in `site.ts` if the names or proportions differ), and replace `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (180×180), `icon-512.png`, and `og-image.png` (1200×630, shown when the link is shared). Set `brand.colors` and `brand.fonts` from the client's guidelines.
+4. **Replace brand assets.** Put the client's package in `brand/`, then put web-sized logo files in `public/logo/` (update `brand.logo` in `site.ts` if the names or proportions differ), and replace `public/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` (180×180), `icon-512.png`, and `og-image.png` (1200×630, shown when the link is shared). Set `brand.colors` and `brand.fonts` from the client's guidelines.
 5. **Change the Worker name** in `wrangler.jsonc` (`"name"`).
 6. **Run `npm run launch-check`** and fix everything it lists.
 7. `npm run build`, then set up deployment and secrets as above.

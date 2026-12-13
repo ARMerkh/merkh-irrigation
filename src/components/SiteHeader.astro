@@ -23,12 +23,13 @@ const { logo } = brand;
   <div class="wrap flex items-center justify-between gap-6 py-3 lg:gap-4 xl:gap-6">
     <a href="/" aria-label={logo.homeLinkLabel} class="block flex-none py-1.5">
       <img
-        src={logo.onLight}
+        src={logo.src}
+        srcset={`${logo.src} 1x, ${logo.src2x} 2x`}
         alt=""
         width={logo.width}
         height={logo.height}
-        style={`--w-m:${logo.headerWidthMobile}px;--w-d:${logo.headerWidthDesktop}px`}
-        class="h-auto w-(--w-m) lg:w-[160px] xl:w-(--w-d)"
+        style={`--h-m:${logo.headerHeightMobile}px;--h-d:${logo.headerHeightDesktop}px`}
+        class="h-(--h-m) w-auto lg:h-[72px] xl:h-(--h-d)"
       />
     </a>
 

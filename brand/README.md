@@ -1,5 +1,10 @@
 # Merkh Irrigation website image package
 
+> **Current logo (December 2026):** the stacked embroidered logo in
+> [`logo-2026/`](logo-2026/) replaced the original logo package below. The site
+> serves sizes generated from `logo-2026/Merkh-Irrigation-Logo.png`. The older
+> files in this folder are kept for reference only.
+
 ## Header and footer
 
 | Placement | File |
