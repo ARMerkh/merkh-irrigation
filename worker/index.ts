@@ -9,7 +9,9 @@
  *   1. Rejects oversized or malformed requests.
  *   2. Silently drops bots that fill the honeypot field.
  *   3. Verifies the Cloudflare Turnstile token.
- *   4. Emails the lead via Cloudflare Email Sending (EMAIL binding) or, if
+ *   4. Passes the lead to the business hub app, if HUB_INTAKE_URL and
+ *      HUB_INTAKE_SECRET are set. The email goes out either way.
+ *   5. Emails the lead via Cloudflare Email Sending (EMAIL binding) or, if
  *      RESEND_API_KEY is set, via Resend.
  *
  * Responds with JSON when the browser asks for it (the JS-enhanced form),
@@ -27,6 +29,9 @@ interface Env {
   RESEND_API_KEY?: string;
   LEAD_TO_EMAIL?: string;
   LEAD_FROM_EMAIL?: string;
+  /** Optional: the hub app's intake address. Needs HUB_INTAKE_SECRET too. */
+  HUB_INTAKE_URL?: string;
+  HUB_INTAKE_SECRET?: string;
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -60,14 +65,14 @@ export default {
       if (request.method !== "POST") {
         return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
       }
-      return handleQuote(request, env);
+      return handleQuote(request, env, ctx);
     }
 
     return new Response("Not found", { status: 404 });
   },
 } satisfies ExportedHandler<Env>;
 
-async function handleQuote(request: Request, env: Env): Promise<Response> {
+async function handleQuote(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const wantsJson = (request.headers.get("Accept") ?? "").includes("application/json");
   const reply = (status: number, ok: boolean, message: string) =>
     wantsJson
@@ -113,6 +118,9 @@ async function handleQuote(request: Request, env: Env): Promise<Response> {
   } else {
     console.warn("TURNSTILE_SECRET_KEY not set: skipping Turnstile check");
   }
+
+  // Runs in the background, so a slow or broken hub never holds up the customer.
+  ctx.waitUntil(sendLeadToHub(lead, env));
 
   try {
     await sendLeadEmail(lead, env, request);
@@ -175,6 +183,26 @@ async function verifyTurnstile(token: string, secret: string, ip?: string): Prom
   } catch (err) {
     console.error("Turnstile verification error", err);
     return false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Business hub
+// ---------------------------------------------------------------------------
+
+/** Never throws: the email is the fallback when the hub can't be reached. */
+async function sendLeadToHub(lead: Lead, env: Env): Promise<void> {
+  if (!env.HUB_INTAKE_URL || !env.HUB_INTAKE_SECRET) return;
+  try {
+    const res = await fetch(env.HUB_INTAKE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Intake-Secret": env.HUB_INTAKE_SECRET },
+      body: JSON.stringify({ ...lead, submittedAt: new Date().toISOString() }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) console.error(`Hub intake answered ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  } catch (err) {
+    console.error("Hub intake failed", err);
   }
 }
 
