@@ -42,4 +42,6 @@
   //   TURNSTILE_SECRET_KEY  recommended (without it the form relies on the honeypot only)
   //   RESEND_API_KEY        only if using Resend instead of Cloudflare Email
   //   LEAD_TO_EMAIL         inbox for quote requests (see vars above)
+  //   HUB_INTAKE_URL        only to also send requests to the business hub app
+  //   HUB_INTAKE_SECRET     shared secret for the hub
 }

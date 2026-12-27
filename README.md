@@ -107,6 +107,8 @@ Secrets never go in the repo. Set them per Worker:
 ```bash
 npx wrangler secret put TURNSTILE_SECRET_KEY   # required
 npx wrangler secret put RESEND_API_KEY         # only if using Resend
+npx wrangler secret put HUB_INTAKE_URL         # only to send requests to the business hub app
+npx wrangler secret put HUB_INTAKE_SECRET      # same value as INTAKE_SECRET on the hub
 ```
 
 You can also add them in the dashboard under the Worker's **Settings → Variables and Secrets** (type: Secret).
