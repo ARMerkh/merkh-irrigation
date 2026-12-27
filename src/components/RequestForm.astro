@@ -23,8 +23,17 @@ import { services, request, integrations, business, telHref, cityNames } from ".
     </div>
     <div>
       <label for="city" class="field-label">Address or city <span aria-hidden="true" class="text-green">*</span></label>
-      <input id="city" name="city" type="text" autocomplete="street-address" required maxlength="200" class="field" list="city-list" />
-      <datalist id="city-list">{cityNames.map((c) => <option value={c} />)}</datalist>
+      <div class="relative">
+        <input id="city" name="city" type="text" autocomplete="street-address" required maxlength="200" class="field" list="city-list" />
+        <datalist id="city-list">{cityNames.map((c) => <option value={c} />)}</datalist>
+        <div id="address-menu" hidden class="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-line bg-white shadow-lg">
+          <ul id="address-list" role="listbox" aria-label="Suggested addresses"></ul>
+          <p class="flex justify-between gap-4 px-4 text-xs">
+            <a href="https://www.geoapify.com/" target="_blank" rel="noopener" tabindex="-1" class="py-3 text-muted">Powered by Geoapify</a>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" tabindex="-1" class="py-3 text-muted">© OpenStreetMap</a>
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -73,6 +82,10 @@ import { services, request, integrations, business, telHref, cityNames } from ".
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <script>
+  import { suggestAddresses } from "../lib/address-lookup";
+
+  suggestAddresses("city", "address-menu", "address-list");
+
   const form = document.getElementById("request-form") as HTMLFormElement | null;
   const status = document.getElementById("form-status") as HTMLDivElement | null;
 

@@ -14,6 +14,8 @@
  *   5. Emails the lead via Cloudflare Email Sending (EMAIL binding) or, if
  *      RESEND_API_KEY is set, via Resend.
  *
+ * GET /api/addresses suggests addresses for that form, through the hub app.
+ *
  * Responds with JSON when the browser asks for it (the JS-enhanced form),
  * otherwise redirects to /thanks/ (no-JavaScript fallback).
  */
@@ -32,6 +34,8 @@ interface Env {
   /** Optional: the hub app's intake address. Needs HUB_INTAKE_SECRET too. */
   HUB_INTAKE_URL?: string;
   HUB_INTAKE_SECRET?: string;
+  /** Limits address lookups. Without it there are no suggestions. */
+  ADDRESS_LIMITER?: RateLimit;
 }
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -66,6 +70,13 @@ export default {
         return new Response("Method not allowed", { status: 405, headers: { Allow: "POST" } });
       }
       return handleQuote(request, env, ctx);
+    }
+
+    if (url.pathname === "/api/addresses" && request.method === "GET") {
+      return Response.json(
+        { suggestions: await suggestAddresses(url.searchParams.get("q") ?? "", request, env) },
+        { headers: { "Cache-Control": "no-store" } },
+      );
     }
 
     return new Response("Not found", { status: 404 });
@@ -203,6 +214,40 @@ async function sendLeadToHub(lead: Lead, env: Env): Promise<void> {
     if (!res.ok) console.error(`Hub intake answered ${res.status}: ${(await res.text()).slice(0, 200)}`);
   } catch (err) {
     console.error("Hub intake failed", err);
+  }
+}
+
+/**
+ * Asks the hub for addresses matching what's typed. The hub holds the lookup
+ * key and has a daily limit of its own. Any problem means no suggestions: the
+ * form works the same without them.
+ */
+async function suggestAddresses(typed: string, request: Request, env: Env): Promise<string[]> {
+  const text = typed.trim();
+  if (!env.HUB_INTAKE_URL || !env.HUB_INTAKE_SECRET || !env.ADDRESS_LIMITER) return [];
+  if (!/^\d+\w?\s+\S/.test(text) || text.length < 6 || text.length > LIMITS.city) return [];
+  // Browsers always send this, so other sites and simple scripts are turned away.
+  if (request.headers.get("Sec-Fetch-Site") !== "same-origin") return [];
+  try {
+    const { success } = await env.ADDRESS_LIMITER.limit({
+      key: request.headers.get("CF-Connecting-IP") ?? "unknown",
+    });
+    if (!success) return [];
+    const url = new URL("/api/intake/addresses", env.HUB_INTAKE_URL);
+    url.searchParams.set("q", text);
+    const res = await fetch(url, {
+      headers: { "X-Intake-Secret": env.HUB_INTAKE_SECRET },
+      signal: AbortSignal.timeout(5_000),
+    });
+    if (!res.ok) {
+      console.error(`Address lookup answered ${res.status}`);
+      return [];
+    }
+    const body = (await res.json()) as { suggestions?: { address: string }[] };
+    return (body.suggestions ?? []).map((s) => s.address);
+  } catch (err) {
+    console.error("Address lookup failed", err instanceof Error ? err.name : "");
+    return [];
   }
 }
 
