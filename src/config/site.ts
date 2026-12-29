@@ -38,8 +38,12 @@ export const business = {
   phone: "(281) 671-4433",
   /** E.164 format for tel: links and schema. Must match `phone`. */
   phoneE164: "+12816714433",
-  /** Public email. Also the default inbox for service requests. */
+  /** Public email for estimates and general contact. Also the default inbox for service requests. */
   email: "info@merkhirrigation.com",
+  /** Public email for service and repairs. */
+  serviceEmail: "service@merkhirrigation.com",
+  /** Public email for invoices and payments. */
+  billingEmail: "billing@merkhirrigation.com",
   /** Production URL, no trailing slash. Used for canonical URLs and the sitemap. */
   url: "https://example.com",
   license: {

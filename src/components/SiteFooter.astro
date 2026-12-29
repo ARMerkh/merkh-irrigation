@@ -1,6 +1,11 @@
 ---
 import { brand, business, audiences, services, serviceArea, telHref, cta } from "../config/site";
 const year = new Date().getFullYear();
+const emails = [
+  { label: "Estimates and general", address: business.email },
+  { label: "Service and repairs", address: business.serviceEmail },
+  { label: "Billing", address: business.billingEmail },
+];
 ---
 
 <footer class="border-t border-line bg-white text-body">
@@ -25,7 +30,12 @@ const year = new Date().getFullYear();
       <h2 class="font-sans text-sm font-bold text-navy">Contact</h2>
       <ul class="mt-4 space-y-2">
         <li><a href={telHref} class="text-xl font-bold text-navy no-underline hover:underline">{business.phone}</a></li>
-        <li><a href={`mailto:${business.email}`} class="text-green">{business.email}</a></li>
+        {emails.map((e) => (
+          <li>
+            <span class="block text-sm text-muted">{e.label}</span>
+            <a href={`mailto:${e.address}`} class="text-green">{e.address}</a>
+          </li>
+        ))}
         <li class="pt-2"><a href={cta.primaryHref} class="text-green">{cta.primary}</a></li>
         {business.google.reviewsUrl && (
           <li><a href={business.google.reviewsUrl} class="text-green" rel="noopener">Read our Google reviews</a></li>
